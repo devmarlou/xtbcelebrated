@@ -23,6 +23,8 @@
       {%- render 'brand-sparkle', class: 'xtb-float xtb-twinkle xtb-contact__spark xtb-contact__spark--1' -%}
       {%- render 'brand-sparkle', class: 'xtb-float xtb-twinkle xtb-twinkle--delay xtb-contact__spark xtb-contact__spark--2' -%}
 
+      {%- render 'section-logo', image: section.settings.logo, width: section.settings.logo_width -%}
+
       {%- if section.settings.eyebrow != blank -%}
         <p class="xtb-eyebrow">{% render 'brand-sparkle' %}{{ section.settings.eyebrow | escape }}</p>
       {%- endif -%}
@@ -360,6 +362,22 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo",
+      "info": "Shown on the black panel. Best with the wide xtb | celebrated logo."
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width",
+      "min": 80,
+      "max": 400,
+      "step": 4,
+      "unit": "px",
+      "default": 220
+    },
     {
       "type": "text",
       "id": "eyebrow",

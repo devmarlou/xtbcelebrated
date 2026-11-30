@@ -12,6 +12,7 @@
     "contact": {
       "type": "xtb-contact",
       "settings": {
+        "logo": "shopify://shop_images/xtb-logo_8f8171b3-b6c7-4f07-8902-87f4f9df7add.jpg",
         "eyebrow": "Contact us",
         "heading": "Questions about your order?",
         "intro": "<p>XTBCelebrated is run by MerchUp, XTB's partner for this programme. We handle the store, your orders and delivery.</p>",

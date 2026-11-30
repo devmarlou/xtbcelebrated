@@ -1,0 +1,38 @@
+{%- doc -%}
+  Renders a section's logo image at an editor-set width. Meant for the ink (black) panels:
+  `mix-blend-mode: lighten` drops a black JPG background into the panel behind it.
+
+  @param {object} image - Image from the section's `logo` image_picker setting
+  @param {number} width - Display width in px, from the section's `logo_width` range setting
+  @param {string} [class] - Extra CSS class for the image
+
+  @example
+  {% render 'section-logo', image: section.settings.logo, width: section.settings.logo_width %}
+{%- enddoc -%}
+
+{%- if image != blank -%}
+  {%- liquid
+    assign logo_class = 'section-logo ' | append: class | strip
+    assign logo_sizes = width | append: 'px'
+    assign logo_style = '--section-logo-width: ' | append: width | append: 'px;'
+  -%}
+  {{
+    image
+    | image_url: width: 1000
+    | image_tag:
+      class: logo_class,
+      style: logo_style,
+      alt: shop.name,
+      sizes: logo_sizes,
+      widths: '100, 200, 300, 400, 600, 800, 1000'
+  }}
+{%- endif -%}
+
+{%- stylesheet -%}
+  .section-logo {
+    display: block;
+    width: min(var(--section-logo-width, 200px), 100%);
+    height: auto;
+    mix-blend-mode: lighten;
+  }
+{%- endstylesheet -%}

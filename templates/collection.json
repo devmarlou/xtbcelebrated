@@ -306,6 +306,7 @@
     "xtb_callout": {
       "type": "xtb-callout",
       "settings": {
+        "logo": "shopify://shop_images/xtb-logo-square.jpg",
         "pill": "1 XTB Coin = $1",
         "heading": "Got your voucher code?",
         "text": "<p>Add your picks to the cart and enter the code at checkout. Shipping is free, worldwide.</p>",

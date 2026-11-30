@@ -693,6 +693,7 @@
     "xtb_callout": {
       "type": "xtb-callout",
       "settings": {
+        "logo": "shopify://shop_images/xtb-logo-square.jpg",
         "pill": "1 XTB Coin = $1",
         "heading": "One voucher. One order.",
         "text": "<p>Your voucher works once, so add everything you love to your cart before you check out.</p>",

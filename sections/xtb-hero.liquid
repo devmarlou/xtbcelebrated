@@ -66,8 +66,12 @@
           </div>
           <div class="xtb-hero__card xtb-hero__card--front">
             <div class="xtb-hero__card-top">
-              <span>{{ shop.name | escape }}</span>
-              {%- render 'brand-sparkle' -%}
+              {%- if section.settings.logo != blank -%}
+                {%- render 'section-logo', image: section.settings.logo, width: section.settings.logo_width -%}
+              {%- else -%}
+                <span>{{ shop.name | escape }}</span>
+                {%- render 'brand-sparkle' -%}
+              {%- endif -%}
             </div>
             <p class="xtb-hero__card-title">
               {{- section.settings.card_title | escape -}}
@@ -378,6 +382,22 @@
       "id": "image",
       "label": "Image",
       "info": "Leave empty to show the branded voucher card."
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Card logo",
+      "info": "Shown on the voucher card. Best with the wide xtb | celebrated logo."
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Card logo width",
+      "min": 80,
+      "max": 320,
+      "step": 4,
+      "unit": "px",
+      "default": 200
     },
     {
       "type": "text",
