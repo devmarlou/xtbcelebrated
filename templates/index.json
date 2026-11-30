@@ -527,8 +527,8 @@
     "xtb_callout": {
       "type": "xtb-callout",
       "settings": {
-        "logo": "shopify://shop_images/xtb-logo-square.jpg",
-        "logo_width": 72,
+        "logo": "shopify://shop_images/XTBCelebrated_logo_D_light.svg",
+        "logo_width": 200,
         "pill": "1 XTB Coin = $1",
         "heading": "Your voucher, your pick.",
         "text": "<p>Prices are shown in XTB Coins. Checkout shows the same amount in US dollars. Need help? Read <a href=\"/pages/how-to-order\">how to order</a>.</p>",
