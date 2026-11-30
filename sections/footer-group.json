@@ -32,6 +32,7 @@
             "height": "fit",
             "custom_height": 100,
             "background_media": "none",
+            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
             "toggle_overlay": false,
@@ -41,6 +42,7 @@
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
             "link": "",
             "open_in_new_tab": false,
@@ -51,6 +53,27 @@
             "padding-inline-end": 0
           },
           "blocks": {
+            "logo_wwB89R": {
+              "type": "logo",
+              "name": "t:names.logo",
+              "settings": {
+                "inverse": true,
+                "font": "heading",
+                "text_color": "",
+                "unit": "pixel",
+                "percent_width": 100,
+                "pixel_height": 48,
+                "custom_mobile_size": false,
+                "unit_mobile": "percent",
+                "percent_width_mobile": 100,
+                "pixel_height_mobile": 120,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
             "text_pF6rVi": {
               "type": "text",
               "name": "t:names.heading",
@@ -66,6 +89,7 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -78,11 +102,13 @@
             }
           },
           "block_order": [
+            "logo_wwB89R",
             "text_pF6rVi"
           ]
         },
         "menu_footer": {
           "type": "menu",
+          "disabled": true,
           "settings": {
             "menu": "footer",
             "heading": "",
@@ -90,6 +116,8 @@
             "show_as_accordion": false,
             "accordion_icon": "plus",
             "accordion_dividers": false,
+            "background_color": "",
+            "text_color": "",
             "heading_preset": "paragraph",
             "link_preset": "paragraph",
             "padding-block-start": 0,
@@ -97,10 +125,11 @@
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
-          "disabled": true
+          "blocks": {}
         },
         "menu_main": {
           "type": "menu",
+          "disabled": true,
           "settings": {
             "menu": "main-menu",
             "heading": "",
@@ -108,6 +137,8 @@
             "show_as_accordion": false,
             "accordion_icon": "plus",
             "accordion_dividers": false,
+            "background_color": "",
+            "text_color": "",
             "heading_preset": "paragraph",
             "link_preset": "paragraph",
             "padding-block-start": 0,
@@ -115,7 +146,7 @@
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
-          "disabled": true
+          "blocks": {}
         }
       },
       "block_order": [
@@ -150,6 +181,7 @@
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
+            "text_color": "",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -163,10 +195,12 @@
         "policy_list": {
           "type": "footer-policy-list",
           "settings": {
+            "layout": "inline",
+            "text_color": "",
             "font_size": "0.75rem",
-            "case": "none",
-            "layout": "inline"
-          }
+            "case": "none"
+          },
+          "blocks": {}
         }
       },
       "block_order": [
@@ -178,6 +212,7 @@
         "gap": 24,
         "background_color": "{{ settings.color_palette.foreground }}",
         "divider_thickness": 1,
+        "divider_color": "",
         "padding-block-start": 12,
         "padding-block-end": 16
       }
