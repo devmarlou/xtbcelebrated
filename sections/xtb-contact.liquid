@@ -94,8 +94,6 @@
   .xtb-contact__panel {
     --xtb-contact-wave-y: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 120' preserveAspectRatio='none'%3E%3Cpath d='M0 0H32Q60 30 32 60T32 120H0Z'/%3E%3C/svg%3E");
     --xtb-contact-wave-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 56' preserveAspectRatio='none'%3E%3Cpath d='M0 28Q30 52 60 28T120 28V0H0Z'/%3E%3C/svg%3E");
-    --xtb-contact-wave-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8'%3E%3Cpath d='M0 4c3-4 9-4 12 0s9 4 12 0' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E");
-
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     overflow: hidden;
@@ -229,12 +227,10 @@
   .xtb-contact__row + .xtb-contact__row::before {
     content: '';
     position: absolute;
-    top: -4px;
+    top: -1px;
     inset-inline: 0;
-    height: 8px;
+    height: 2px;
     background: var(--xtb-ink);
-    -webkit-mask: var(--xtb-contact-wave-mask) left center / 24px 8px repeat-x;
-    mask: var(--xtb-contact-wave-mask) left center / 24px 8px repeat-x;
   }
 
   .xtb-contact__row dt {
