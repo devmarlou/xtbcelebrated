@@ -96,6 +96,13 @@
     "variant_button_radius": 14,
     "variant_button_width": "equal-width-buttons",
     "content_for_index": [],
+    "blocks": {
+      "309901410185508382": {
+        "type": "shopify://apps/inpost-by-progus/blocks/pickup-selection/019e391f-d234-7787-b9a7-7e23ff39626e",
+        "disabled": false,
+        "settings": {}
+      }
+    },
     "color_palette": {
       "background": "#FEF7E0",
       "foreground": "#070809",
