@@ -360,6 +360,8 @@
       "added_to_cart": "Hozzáadva a kosárhoz",
       "add_to_cart_error": "Nem tudtuk hozzáadni a terméket a kosárhoz",
       "quantity_error_max": "A tétel maximális mennyisége {{ maximum }}",
+      "one_variant_per_product": "Ez a termék már a kosaradban van. Másik méret választásához előbb távolítsd el a kosárból.",
+      "one_variant_per_product_cart": "A kosaradban ugyanabból a termékből több méret is van. A fizetéshez távolítsd el a felesleges méretet.",
       "sold_out": "Elfogyott",
       "unavailable": "Nincs készleten",
       "quantity": "Mennyiség",

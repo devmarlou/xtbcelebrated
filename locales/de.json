@@ -339,6 +339,8 @@
       "sold_out": "Ausverkauft",
       "unavailable": "Nicht verfügbar",
       "quantity_error_max": "Dieser Artikel hat ein Maximum von {{ maximum }}",
+      "one_variant_per_product": "Dieses Produkt befindet sich bereits in deinem Warenkorb. Um eine andere Größe zu wählen, entferne es zuerst aus dem Warenkorb.",
+      "one_variant_per_product_cart": "Dein Warenkorb enthält mehr als eine Größe desselben Produkts. Entferne die zusätzliche Größe, um zur Kasse zu gehen.",
       "quantity": "Menge",
       "quantity_increments": "In {{ increment }}er Schritten",
       "quantity_minimum": "Mindestens {{ minimum }}",

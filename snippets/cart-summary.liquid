@@ -252,13 +252,31 @@
   </div>
 </div>
 
+{%- liquid
+  # The store allows one variant (size) of each product per order
+  assign cart_variant_count = cart.items | map: 'variant_id' | uniq | size
+  assign cart_product_count = cart.items | map: 'product_id' | uniq | size
+  assign has_repeated_product = false
+  if cart_variant_count > cart_product_count
+    assign has_repeated_product = true
+  endif
+-%}
+
 <div class="cart__ctas">
+  {% if has_repeated_product %}
+    <p
+      class="cart__one-variant-error"
+      role="alert"
+    >
+      {{ 'products.product.one_variant_per_product_cart' | t }}
+    </p>
+  {% endif %}
   <button
     type="submit"
     id="checkout"
     class="cart__checkout-button button"
     name="checkout"
-    {% if cart == empty %}
+    {% if cart == empty or has_repeated_product %}
       disabled
     {% endif %}
     form="cart-form"
@@ -268,7 +286,7 @@
     </span>
   </button>
 
-  {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons %}
+  {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons and has_repeated_product == false %}
     <div
       class="
         additional-checkout-buttons
@@ -281,6 +299,12 @@
 </div>
 
 {% stylesheet %}
+  .cart__one-variant-error {
+    margin: 0;
+    color: var(--color-error, currentcolor);
+    font-size: var(--font-size--sm, 0.875rem);
+  }
+
   .cart-actions {
     display: flex;
     flex-direction: column;

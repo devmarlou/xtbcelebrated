@@ -360,6 +360,8 @@
       "added_to_cart": "已放入購物車",
       "add_to_cart_error": "加入購物車時發生錯誤",
       "quantity_error_max": "此品項上限為 {{ maximum }}",
+      "one_variant_per_product": "此商品已在您的購物車中。如需選擇其他尺寸，請先將其從購物車中移除。",
+      "one_variant_per_product_cart": "您的購物車中有同一商品的多個尺寸。請移除多餘的尺寸後再結帳。",
       "sold_out": "售罄",
       "unavailable": "無可用資料",
       "quantity": "數量",

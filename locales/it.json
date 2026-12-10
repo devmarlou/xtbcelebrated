@@ -367,6 +367,8 @@
       "added_to_cart": "Aggiunto al carrello",
       "add_to_cart_error": "Errore durante l'aggiunta al carrello",
       "quantity_error_max": "Questo articolo ha un massimo di {{ maximum }}",
+      "one_variant_per_product": "Questo prodotto è già nel tuo carrello. Per scegliere un'altra taglia, rimuovilo prima dal carrello.",
+      "one_variant_per_product_cart": "Il tuo carrello contiene più di una taglia dello stesso prodotto. Rimuovi la taglia in più per procedere al pagamento.",
       "sold_out": "Esaurito",
       "unavailable": "Non disponibile",
       "quantity": "Quantità",

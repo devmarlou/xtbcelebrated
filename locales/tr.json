@@ -360,6 +360,8 @@
       "added_to_cart": "Sepete eklendi",
       "add_to_cart_error": "Sepete eklenirken hata oluştu",
       "quantity_error_max": "Bu ürün için maksimum değer: {{ maximum }}",
+      "one_variant_per_product": "Bu ürün zaten sepetinizde. Farklı bir beden seçmek için önce sepetinizden çıkarın.",
+      "one_variant_per_product_cart": "Sepetinizde aynı ürünün birden fazla bedeni var. Ödemeye geçmek için fazla bedeni çıkarın.",
       "sold_out": "Tükendi",
       "unavailable": "Kullanılamıyor",
       "quantity": "Adet",

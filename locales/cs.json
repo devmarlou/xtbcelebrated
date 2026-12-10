@@ -351,6 +351,8 @@
       "sold_out": "Vyprodáno",
       "unavailable": "Není k dispozici",
       "quantity_error_max": "Maximum této položky je: {{ maximum }}",
+      "one_variant_per_product": "Tento produkt už máte v košíku. Chcete-li zvolit jinou velikost, nejprve ho z košíku odeberte.",
+      "one_variant_per_product_cart": "V košíku máte více než jednu velikost stejného produktu. Pro dokončení objednávky odeberte nadbytečnou velikost.",
       "quantity": "Množství",
       "quantity_increments": "Přírůstky: {{ increment }}",
       "quantity_minimum": "Minimum: {{ minimum }}",

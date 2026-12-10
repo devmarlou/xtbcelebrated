@@ -360,6 +360,8 @@
       "added_to_cart": "S'ha afegit al carretó",
       "add_to_cart_error": "S'ha produït un error en afegir al carretó",
       "quantity_error_max": "Aquest article té un màxim de {{ maximum }}",
+      "one_variant_per_product": "Aquest producte ja és al teu cistell. Per triar una altra talla, primer treu-lo del cistell.",
+      "one_variant_per_product_cart": "El teu cistell té més d'una talla del mateix producte. Treu la talla de més per finalitzar la compra.",
       "sold_out": "Esgotat",
       "unavailable": "No disponible",
       "quantity": "Quantitat",

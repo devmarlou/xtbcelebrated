@@ -360,6 +360,8 @@
       "added_to_cart": "Lisatud ostukorvi",
       "add_to_cart_error": "Viga ostukorvi lisamisel",
       "quantity_error_max": "Selle üksuse maksimum on {{ maximum }}",
+      "one_variant_per_product": "See toode on juba sinu ostukorvis. Teise suuruse valimiseks eemalda see kõigepealt ostukorvist.",
+      "one_variant_per_product_cart": "Sinu ostukorvis on sama toote mitu suurust. Kassasse minemiseks eemalda üleliigne suurus.",
       "sold_out": "Välja müüdud",
       "unavailable": "Pole saadaval",
       "quantity": "Kogus",

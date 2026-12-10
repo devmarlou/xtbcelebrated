@@ -360,6 +360,8 @@
       "added_to_cart": "Engadido ao carro",
       "add_to_cart_error": "Erro ao engadir ao carro",
       "quantity_error_max": "Este artigo ten un máximo de {{ maximum }}",
+      "one_variant_per_product": "Este produto xa está no teu carro. Para escoller outra talla, quítao primeiro do carro.",
+      "one_variant_per_product_cart": "O teu carro ten máis dunha talla do mesmo produto. Quita a talla adicional para finalizar a compra.",
       "sold_out": "Esgotado",
       "unavailable": "Non dispoñible",
       "quantity": "Cantidade",

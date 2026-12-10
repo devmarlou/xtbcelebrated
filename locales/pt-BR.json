@@ -345,6 +345,8 @@
       "sold_out": "Esgotado",
       "unavailable": "Indisponível",
       "quantity_error_max": "Este item apresenta um máximo de {{ maximum }}",
+      "one_variant_per_product": "Este produto já está no seu carrinho. Para escolher outro tamanho, remova-o do carrinho primeiro.",
+      "one_variant_per_product_cart": "Seu carrinho tem mais de um tamanho do mesmo produto. Remova o tamanho extra para finalizar a compra.",
       "quantity": "Quantidade",
       "quantity_increments": "Incrementos de {{ increment }}",
       "quantity_minimum": "Mínimo de {{ minimum }}",

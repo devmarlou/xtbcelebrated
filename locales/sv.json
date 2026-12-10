@@ -360,6 +360,8 @@
       "added_to_cart": "Tillagd i varukorgen",
       "add_to_cart_error": "Det uppstod ett fel när artikeln skulle läggas till i varukorgen",
       "quantity_error_max": "Den här artikeln har max {{ maximum }}",
+      "one_variant_per_product": "Den här produkten finns redan i din varukorg. Ta bort den från varukorgen först för att välja en annan storlek.",
+      "one_variant_per_product_cart": "Din varukorg innehåller mer än en storlek av samma produkt. Ta bort den extra storleken för att gå till kassan.",
       "sold_out": "Slutsåld",
       "unavailable": "Inte tillgängliga",
       "quantity": "Kvantitet",

@@ -5,6 +5,42 @@ import { morph } from '@theme/morph';
 import { CartLinesUpdateEvent, CartErrorEvent, ProductSelectEvent, StandardEvents } from '@shopify/events';
 import { resolveVariantId } from '@theme/variant-resolution';
 
+/** How long to wait for the add to cart that a click starts before giving up on it. */
+const ADD_TO_CART_RESULT_TIMEOUT = 5000;
+
+/**
+ * Resolves with the outcome of the next add to cart: true once it is in the cart, false when it
+ * was refused (quantity limit, one size per product, network), null when no add followed.
+ * Buttons use it to show the checkmark only after the add has succeeded.
+ * @returns {Promise<boolean | null>}
+ */
+export function addToCartResult() {
+  return new Promise((resolve) => {
+    /** @param {Event} event */
+    const onLinesUpdate = (event) => {
+      const { action, promise } = /** @type {CartLinesUpdateEvent} */ (event);
+      if (action !== 'add') return;
+
+      stop();
+      if (!promise) return resolve(true);
+      promise.then(
+        (result) => resolve(!result?.detail?.didError),
+        () => resolve(false)
+      );
+    };
+    const stop = () => {
+      clearTimeout(timeout);
+      document.removeEventListener(StandardEvents.cartLinesUpdate, onLinesUpdate);
+    };
+    const timeout = setTimeout(() => {
+      stop();
+      resolve(null);
+    }, ADD_TO_CART_RESULT_TIMEOUT);
+
+    document.addEventListener(StandardEvents.cartLinesUpdate, onLinesUpdate);
+  });
+}
+
 // Error message display duration - gives users time to read the message
 const ERROR_MESSAGE_DISPLAY_DURATION = 10000;
 
@@ -84,10 +120,15 @@ export class AddToCartComponent extends Component {
     }
     if (this.refs.addToCartButton.dataset.puppet !== 'true') {
       const animationEnabled = this.dataset.addToCartAnimation === 'true';
-      if (animationEnabled && !event.target.closest('.quick-add-modal')) {
-        this.#animateFlyToCart();
-      }
-      this.animateAddToCart();
+      const flyToCart = animationEnabled && !event.target.closest('.quick-add-modal');
+
+      // Animate once the cart has answered: a checkmark when added, a cross when refused
+      addToCartResult().then((added) => {
+        if (added === null) return;
+        if (!added) return this.animateAddToCartError();
+        if (flyToCart) this.#animateFlyToCart();
+        this.animateAddToCart();
+      });
     }
   }
 
@@ -161,6 +202,20 @@ export class AddToCartComponent extends Component {
 
     this.#resetTimeouts.push(timeoutId);
   };
+
+  /** @type {number | undefined} */
+  #failedTimeout;
+
+  /**
+   * Shows a cross on the add to cart button when the add was refused.
+   */
+  animateAddToCartError() {
+    const { addToCartButton } = this.refs;
+
+    clearTimeout(this.#failedTimeout);
+    addToCartButton.dataset.failed = 'true';
+    this.#failedTimeout = setTimeout(() => addToCartButton.removeAttribute('data-failed'), 1200);
+  }
 }
 
 if (!customElements.get('add-to-cart-component')) {
@@ -325,8 +380,8 @@ class ProductFormComponent extends Component {
     event.preventDefault();
 
     if (this.#variantChangeInProgress) {
+      // The button animates when the queued add's result arrives (see addToCartResult)
       this.#addToCartQueue.push(this.#createQueuedAddToCartItem());
-      this.refs.addToCartButtonContainer?.animateAddToCart?.();
       return;
     }
 
@@ -454,14 +509,13 @@ class ProductFormComponent extends Component {
 
     const fetchCfg = fetchConfig('javascript', { body: formData });
 
-    fetch(Theme.routes.cart_add_url, {
+    this.#postCartAdd([String(formData.get('id'))], {
       ...fetchCfg,
       headers: {
         ...fetchCfg.headers,
         Accept: 'text/html',
       },
     })
-      .then((response) => response.json())
       .then(async (response) => {
         if (response.status) {
           this.dispatchEvent(
@@ -583,6 +637,37 @@ class ProductFormComponent extends Component {
       });
   }
 
+  /**
+   * Posts to /cart/add, unless that would leave more than one variant of this product in the
+   * cart (the store allows one size per product). Then it resolves with an error in the Ajax
+   * API's shape, so the usual add-to-cart error handling shows it.
+   *
+   * @param {string[]} variantIds - The variants being added.
+   * @param {RequestInit} init - The /cart/add request.
+   * @returns {Promise<any>} The /cart/add JSON response.
+   */
+  async #postCartAdd(variantIds, init) {
+    const message = this.dataset.oneVariantError;
+
+    if (message) {
+      const response = await fetch(`${Theme.routes.cart_url}.js`, {
+        headers: { Accept: 'application/json' },
+        credentials: 'same-origin',
+      });
+      const cart = /** @type {{ items: Array<{ product_id: number, variant_id: number }> }} */ (await response.json());
+      const variantsInCart = cart.items
+        .filter((item) => String(item.product_id) === this.dataset.productId)
+        .map((item) => String(item.variant_id));
+
+      if (new Set([...variantIds, ...variantsInCart]).size > 1) {
+        return { status: 422, message, description: message };
+      }
+    }
+
+    const response = await fetch(Theme.routes.cart_add_url, init);
+    return response.json();
+  }
+
   /** @param {Array<{variantId: string, quantity: number}>} items */
   #processBatchAddToCart(items) {
     if (items.length === 0) return;
@@ -622,15 +707,17 @@ class ProductFormComponent extends Component {
       sections: cartItemComponentsSectionIds.join(','),
     };
 
-    fetch(Theme.routes.cart_add_url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify(payload),
-    })
-      .then((response) => response.json())
+    this.#postCartAdd(
+      items.map((item) => String(item.variantId)),
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      }
+    )
       .then(async (response) => {
         if (response.status) {
           this.dispatchEvent(

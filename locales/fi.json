@@ -339,6 +339,8 @@
       "sold_out": "Loppuunmyyty",
       "unavailable": "Ei käytettävissä",
       "quantity_error_max": "Tämän tuotteen enimmäismäärä on {{ maximum }}",
+      "one_variant_per_product": "Tämä tuote on jo ostoskorissasi. Jos haluat valita toisen koon, poista se ensin ostoskorista.",
+      "one_variant_per_product_cart": "Ostoskorissasi on saman tuotteen useampi kuin yksi koko. Poista ylimääräinen koko siirtyäksesi kassalle.",
       "quantity": "Määrä",
       "quantity_increments": "Lisäysten koko: {{ increment }}",
       "quantity_minimum": "Vähimmäismäärä {{ minimum }}",

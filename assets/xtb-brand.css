@@ -531,3 +531,47 @@ theme-drawer[modal] .theme-drawer__dialog::backdrop {
   }
 }
 
+
+/* Product image arrows: always visible on cards and product carousels (no hover needed),
+   and kept on cards inside a carousel. Horizon disables a card's image slideshow there so
+   dragging moves the outer carousel; the arrows still page through the images. */
+.card-gallery slideshow-container[animate-arrows] > slideshow-arrows .slideshow-control.slideshow-control,
+.resource-list__carousel > slideshow-container[animate-arrows] > slideshow-arrows .slideshow-control.slideshow-control {
+  opacity: 1;
+  animation: none;
+}
+
+.card-gallery slideshow-component[disabled='true'] slideshow-arrows {
+  display: flex;
+}
+
+@media screen and (max-width: 749px) {
+  .product-card .card-gallery slideshow-arrows .slideshow-control {
+    display: flex;
+  }
+}
+
+/* Card images: the left and right thirds of the image are the previous/next arrows,
+   the middle third opens the product. The icon stays at the outer edge (the previous
+   control is mirrored with flip-x, so flex-end puts both icons outward). */
+.product-card .card-gallery slideshow-arrows {
+  align-items: stretch;
+
+  /* Edge to edge: a carousel's arrow padding (.resource-list__carousel slideshow-arrows)
+     also matches these nested arrows and left strips at the edges that opened the product */
+  padding-inline: 0;
+}
+
+.product-card .card-gallery slideshow-arrows .slideshow-control.slideshow-control {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: calc(100% / 3);
+  height: 100%;
+  padding-inline: var(--padding-sm);
+}
+
+/* Keep quick add clickable above the arrow zones */
+.card-gallery .quick-add {
+  z-index: calc(var(--layer-heightened) + 1);
+}

@@ -62,7 +62,7 @@
           "settings": {
             "icon": "gift",
             "title": "Place your order",
-            "text": "<p>You get an order confirmation by email, and a shipping notice once it is on its way.</p>"
+            "text": "<p>You will receive an order confirmation via email, and a shipping notification once your order is on its way.</p>"
           }
         }
       },
@@ -123,6 +123,20 @@
             "question": "Do I pay for shipping?",
             "answer": "<p>No. Shipping is free, worldwide.</p>"
           }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Can I exchange XTB Coins for cash or a bank transfer?",
+            "answer": "<p>No, XTB Coins can only be redeemed in the XTB Celebrated store. They cannot be withdrawn or exchanged for cash.</p>"
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "Is the voucher amount added to my income, and will it be taxed?",
+            "answer": "<p>No, the voucher amount is not added to your taxable income.</p>"
+          }
         }
       },
       "block_order": [
@@ -130,12 +144,14 @@
         "q2",
         "q3",
         "q4",
-        "q5"
+        "q5",
+        "q6",
+        "q7"
       ],
       "settings": {
         "eyebrow": "Questions",
         "heading": "Good to know",
-        "text": "<p>Still stuck? Reach out to your XTB people team.</p>",
+        "text": "<p>More questions? Reach out to XTB Culture & Engagement Team</p>",
         "open_first": true,
         "padding-block-start": 48,
         "padding-block-end": 48

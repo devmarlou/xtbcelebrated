@@ -26,6 +26,9 @@ export class ZoomDialog extends Component {
 
   #highResImagesLoaded = /** @type {Set<string>} */ (new Set());
 
+  /** The index of the media currently shown. */
+  #activeIndex = 0;
+
   connectedCallback() {
     super.connectedCallback();
     this.refs.dialog.addEventListener('scroll', this.handleScroll);
@@ -58,6 +61,7 @@ export class ZoomDialog extends Component {
     const { dialog, media, thumbnails } = this.refs;
     const targetImage = media[index];
     const targetThumbnail = thumbnails.children[index];
+    this.#activeIndex = index;
 
     const open = () => {
       dialog.showModal();
@@ -135,6 +139,7 @@ export class ZoomDialog extends Component {
 
     if (!targetThumbnail || !(targetThumbnail instanceof HTMLElement)) return;
 
+    this.#activeIndex = activeIndex;
     Array.from(thumbnails.querySelectorAll('button')).forEach((button, i) => {
       button.setAttribute('aria-selected', `${i === activeIndex}`);
     });
@@ -195,15 +200,38 @@ export class ZoomDialog extends Component {
   }
 
   /**
-   * Closes the dialog when the user presses the escape key.
+   * Closes the dialog on Escape and pages through the media with the arrow keys.
    *
    * @param {KeyboardEvent} event - The keyboard event.
    */
   handleKeyDown(event) {
-    if (event.key !== 'Escape') return;
+    const actions = { Escape: () => this.close(), ArrowLeft: () => this.previous(), ArrowRight: () => this.next() };
+    const action = actions[/** @type {keyof typeof actions} */ (event.key)];
+    if (!action) return;
 
     event.preventDefault();
-    this.close();
+    action();
+  }
+
+  /** Shows the previous media, wrapping to the last one. */
+  previous() {
+    this.#step(-1);
+  }
+
+  /** Shows the next media, wrapping to the first one. */
+  next() {
+    this.#step(1);
+  }
+
+  /**
+   * @param {number} offset - How many media to move by.
+   */
+  #step(offset) {
+    const count = this.refs.media.length;
+    if (count < 2) return;
+
+    const behavior = prefersReducedMotion() ? 'instant' : 'smooth';
+    this.selectThumbnail((this.#activeIndex + offset + count) % count, { behavior });
   }
 
   /**
@@ -243,6 +271,7 @@ export class ZoomDialog extends Component {
 
     if (!targetThumbnail || !(targetThumbnail instanceof HTMLElement)) return;
 
+    this.#activeIndex = index;
     Array.from(thumbnails.querySelectorAll('button')).forEach((button, i) => {
       button.setAttribute('aria-selected', `${i === index}`);
     });

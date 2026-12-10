@@ -10,6 +10,7 @@
 {
   "current": {
     "access_enabled": true,
+    "show_second_image_on_hover": false,
     "access_tag": "xtb-access",
     "access_domains": "xtb.com xhub.pro xtb.ae xtb.cl xtb.cz xtb.de xtb.es xtb.fr xtb.hu xtb.it xtb.id xtb.pl xtb.pt xtb.ro xtb.sk xtb.global",
     "access_heading": "Welcome to XTBCelebrated",

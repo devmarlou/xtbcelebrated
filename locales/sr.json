@@ -367,6 +367,8 @@
       "added_to_cart": "Dodato u korpu",
       "add_to_cart_error": "Greška pri dodavanju u korpu",
       "quantity_error_max": "Maksimalna količina za ovu stavku je {{ maximum }}",
+      "one_variant_per_product": "Ovaj proizvod je već u vašoj korpi. Da biste izabrali drugu veličinu, najpre ga uklonite iz korpe.",
+      "one_variant_per_product_cart": "Vaša korpa sadrži više od jedne veličine istog proizvoda. Uklonite dodatnu veličinu da biste završili kupovinu.",
       "sold_out": "Rasprodato",
       "unavailable": "Nedostupno",
       "quantity": "Količina",

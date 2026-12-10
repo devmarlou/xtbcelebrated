@@ -339,6 +339,8 @@
       "sold_out": "售罄",
       "unavailable": "不可售",
       "quantity_error_max": "此商品上限为 {{ maximum }}",
+      "one_variant_per_product": "此商品已在您的购物车中。如需选择其他尺码，请先将其从购物车中移除。",
+      "one_variant_per_product_cart": "您的购物车中有同一商品的多个尺码。请移除多余的尺码后再结账。",
       "quantity": "数量",
       "quantity_increments": "增量为 {{ increment }}",
       "quantity_minimum": "最少 {{ minimum }} 个",

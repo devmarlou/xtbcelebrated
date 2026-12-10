@@ -54,5 +54,11 @@
         {{- 'icon-checkmark-burst.svg' | inline_asset_content -}}
       </span>
     </span>
+    {% comment %} shown when the add is refused {% endcomment %}
+    <span class="add-to-cart__failed">
+      <span class="svg-wrapper add-to-cart__failed-icon">
+        {{- 'icon-close.svg' | inline_asset_content -}}
+      </span>
+    </span>
   </button>
 </add-to-cart-component>

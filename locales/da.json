@@ -339,6 +339,8 @@
       "sold_out": "Udsolgt",
       "unavailable": "Ikke tilgængelig",
       "quantity_error_max": "Denne vare har en maksimumgrænse på {{ maximum }}",
+      "one_variant_per_product": "Dette produkt er allerede i din kurv. Fjern det fra kurven først for at vælge en anden størrelse.",
+      "one_variant_per_product_cart": "Din kurv indeholder mere end én størrelse af det samme produkt. Fjern den ekstra størrelse for at gå til betaling.",
       "quantity": "Antal",
       "quantity_increments": "Intervaller på {{ increment }}",
       "quantity_minimum": "Minimum på {{ minimum }}",

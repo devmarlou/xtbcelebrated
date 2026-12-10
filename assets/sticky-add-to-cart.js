@@ -2,6 +2,7 @@ import { Component } from '@theme/component';
 import { ThemeEvents, QuantitySelectorUpdateEvent } from '@theme/events';
 import { morph } from '@theme/morph';
 import { onAnimationEnd } from '@theme/utilities';
+import { addToCartResult } from '@theme/product-form';
 import { StandardEvents, ProductSelectEvent, CartLinesUpdateEvent, CartErrorEvent } from '@shopify/events';
 
 /**
@@ -175,8 +176,20 @@ class StickyAddToCartComponent extends Component {
    */
   handleAddToCartClick = async () => {
     if (!this.#targetAddToCartButton) return;
+    const result = addToCartResult();
     this.#targetAddToCartButton.dataset.puppet = 'true';
     this.#targetAddToCartButton.click();
+
+    // Animate once the cart has answered: a checkmark when added, a cross when refused
+    const added = await result;
+    if (added === null) return;
+    if (!added) {
+      const button = this.refs.addToCartButton;
+      button.dataset.failed = 'true';
+      setTimeout(() => button.removeAttribute('data-failed'), 1200);
+      return;
+    }
+
     const cartIcon = document.querySelector('.header-actions__cart-icon');
 
     if (this.refs.addToCartButton.dataset.added !== 'true') {

@@ -360,6 +360,8 @@
       "added_to_cart": "Lagt til i handlekurv",
       "add_to_cart_error": "Problem med å legge til i handlekurven",
       "quantity_error_max": "Denne varen har et maksimumsantall på {{ maximum }}",
+      "one_variant_per_product": "Dette produktet er allerede i handlekurven din. Fjern det fra handlekurven først for å velge en annen størrelse.",
+      "one_variant_per_product_cart": "Handlekurven din inneholder mer enn én størrelse av samme produkt. Fjern den ekstra størrelsen for å gå til kassen.",
       "sold_out": "Utsolgt",
       "unavailable": "Utilgjengelig",
       "quantity": "Antall",

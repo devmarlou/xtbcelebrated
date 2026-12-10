@@ -360,6 +360,8 @@
       "added_to_cart": "Saskira gehitu da",
       "add_to_cart_error": "Errorea saskira gehitzean",
       "quantity_error_max": "Produktu honen gehienezko kopurua {{ maximum }} da",
+      "one_variant_per_product": "Produktu hau dagoeneko zure saskian dago. Beste neurri bat aukeratzeko, kendu lehenik saskitik.",
+      "one_variant_per_product_cart": "Zure saskian produktu beraren neurri bat baino gehiago dago. Kendu soberako neurria erosketa amaitzeko.",
       "sold_out": "Agortuta",
       "unavailable": "Ez dago eskuragarri",
       "quantity": "Kantitatea",

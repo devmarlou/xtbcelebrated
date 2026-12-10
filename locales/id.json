@@ -339,6 +339,8 @@
       "sold_out": "Habis",
       "unavailable": "Tidak Tersedia",
       "quantity_error_max": "Item ini memiliki batas maksimum {{ maximum }}",
+      "one_variant_per_product": "Produk ini sudah ada di keranjang Anda. Untuk memilih ukuran lain, hapus dulu dari keranjang.",
+      "one_variant_per_product_cart": "Keranjang Anda berisi lebih dari satu ukuran untuk produk yang sama. Hapus ukuran tambahan untuk checkout.",
       "quantity": "Jumlah",
       "quantity_increments": "Nilai peningkatan {{ increment }}",
       "quantity_minimum": "Minimum {{ minimum }}",

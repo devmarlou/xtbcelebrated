@@ -367,6 +367,8 @@
       "added_to_cart": "Adăugat în coș",
       "add_to_cart_error": "Eroare la adăugarea în coș",
       "quantity_error_max": "Acest articol are maxim {{ maximum }}",
+      "one_variant_per_product": "Acest produs este deja în coșul tău. Pentru a alege o altă mărime, elimină-l mai întâi din coș.",
+      "one_variant_per_product_cart": "Coșul tău conține mai multe mărimi ale aceluiași produs. Elimină mărimea în plus pentru a finaliza comanda.",
       "sold_out": "Stoc epuizat",
       "unavailable": "Indisponibil",
       "quantity": "Cantitate",

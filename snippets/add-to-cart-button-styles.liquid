@@ -78,6 +78,52 @@
     height: 32px;
   }
 
+  /* Refused add: the label gives way to a cross, with a short shake */
+  .add-to-cart__failed {
+    position: absolute;
+    top: 50%;
+    left: 50%; /* stylelint-disable-line csstools/use-logical -- centring pair with a physical translate(-50%) */
+    translate: -50% -50%;
+    display: flex;
+    opacity: 0;
+    color: var(--button-color, currentcolor);
+    pointer-events: none;
+  }
+
+  .add-to-cart__failed-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .add-to-cart-button[data-failed='true'] {
+    color: transparent;
+
+    .add-to-cart__failed {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .add-to-cart-button[data-failed='true'] .add-to-cart__failed {
+      animation: atc-failed-shake 0.4s var(--ease-out-quad, ease-out);
+    }
+  }
+
+  @keyframes atc-failed-shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+
+    25% {
+      transform: translateX(-4px);
+    }
+
+    75% {
+      transform: translateX(4px);
+    }
+  }
+
   [data-added='true'] .add-to-cart-text,
   [data-added='true'] .add-to-cart__added {
     animation-name: atc-slide;

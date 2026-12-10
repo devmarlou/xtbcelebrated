@@ -360,6 +360,8 @@
       "added_to_cart": "Đã thêm vào giỏ hàng",
       "add_to_cart_error": "Lỗi khi thêm vào giỏ hàng",
       "quantity_error_max": "Mặt hàng này có tối đa {{ maximum }}",
+      "one_variant_per_product": "Sản phẩm này đã có trong giỏ hàng của bạn. Để chọn kích cỡ khác, hãy xóa sản phẩm khỏi giỏ hàng trước.",
+      "one_variant_per_product_cart": "Giỏ hàng của bạn có nhiều hơn một kích cỡ của cùng một sản phẩm. Hãy xóa kích cỡ thừa để thanh toán.",
       "sold_out": "Hết hàng",
       "unavailable": "Không khả dụng",
       "quantity": "Số lượng",

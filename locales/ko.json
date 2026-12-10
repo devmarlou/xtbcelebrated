@@ -339,6 +339,8 @@
       "sold_out": "품절",
       "unavailable": "사용할 수 없음",
       "quantity_error_max": "이 품목의 최대 개수는 {{ maximum }}개입니다.",
+      "one_variant_per_product": "이 제품은 이미 장바구니에 있습니다. 다른 사이즈를 선택하려면 먼저 장바구니에서 삭제하세요.",
+      "one_variant_per_product_cart": "장바구니에 같은 제품의 사이즈가 두 개 이상 있습니다. 결제하려면 추가된 사이즈를 삭제하세요.",
       "quantity": "수량",
       "quantity_increments": "{{ increment }}개씩 증가",
       "quantity_minimum": "최소 {{ minimum }}개",

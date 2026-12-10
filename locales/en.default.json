@@ -390,6 +390,8 @@
       "added_to_cart": "Added to cart",
       "add_to_cart_error": "Error adding to cart",
       "quantity_error_max": "This item has a maximum of {{ maximum }}",
+      "one_variant_per_product": "This product is already in your cart. To choose a different size, remove it from your cart first.",
+      "one_variant_per_product_cart": "Your cart has more than one size of the same product. Remove the extra size to check out.",
       "sold_out": "Sold out",
       "unavailable": "Unavailable",
       "quantity": "Quantity",

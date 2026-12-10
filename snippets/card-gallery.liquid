@@ -1,7 +1,7 @@
 {%- doc -%}
   Displays product images in a carousel.
   Settings allow for a full slideshow, showing only the first image, or showing the second image when hovering.
-  Note: When the product card itself is in a carousel layout, the card-gallery's carousel is disabled with JavaScript.
+  Note: When the product card itself is in a carousel layout, the card-gallery's carousel is disabled with JavaScript (no dragging); its arrows stay usable (see xtb-brand.css).
 
   @param [children] - Additional content rendered below the card gallery
   @param [section] - The section object the snippet is rendered in
@@ -192,7 +192,8 @@
           # Arrows can only reach slides that are rendered visible. Variant images past
           # the featured media are hidden, so a product whose only extra media are
           # variant images has a single navigable slide and would get inert arrows.
-          if product.media.size > 2 and visible_slide_count > 1
+          # XTB: arrows from 2 images, as the second-image-on-hover preview is off.
+          if product.media.size > 1 and visible_slide_count > 1
             assign show_arrows = true
           endif
 

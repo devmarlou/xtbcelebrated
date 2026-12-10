@@ -351,6 +351,8 @@
       "sold_out": "Razprodano",
       "unavailable": "Ni na voljo",
       "quantity_error_max": "Ta artikel ima največ {{ maximum }}",
+      "one_variant_per_product": "Ta izdelek je že v vaši košarici. Če želite izbrati drugo velikost, ga najprej odstranite iz košarice.",
+      "one_variant_per_product_cart": "Vaša košarica vsebuje več kot eno velikost istega izdelka. Odstranite dodatno velikost, da dokončate nakup.",
       "quantity": "Količina",
       "quantity_increments": "V korakih po {{ increment }}",
       "quantity_minimum": "Najmanj od {{ minimum }}",

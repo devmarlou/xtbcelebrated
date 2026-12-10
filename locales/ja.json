@@ -339,6 +339,8 @@
       "sold_out": "売り切れ",
       "unavailable": "利用できません",
       "quantity_error_max": "このアイテムの最大値は{{ maximum }}です",
+      "one_variant_per_product": "この商品はすでにカートに入っています。別のサイズを選ぶには、先にカートから削除してください。",
+      "one_variant_per_product_cart": "カートに同じ商品の複数のサイズが入っています。購入手続きに進むには、余分なサイズを削除してください。",
       "quantity": "個数",
       "quantity_increments": "{{ increment }}の増分",
       "quantity_minimum": "最小{{ minimum }}",

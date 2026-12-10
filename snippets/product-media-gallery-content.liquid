@@ -574,6 +574,7 @@
             <span class="visually-hidden">{{ 'actions.close' | t }}</span>
             {{ 'icon-close.svg' | inline_asset_content }}
           </button>
+          {%- render 'slideshow-arrows', class: 'dialog-zoomed-gallery__arrows', icon_shape: 'circle' -%}
           <div class="dialog-thumbnails-list-container">
             <scroll-hint
               class="dialog-thumbnails-list list-unstyled"
@@ -865,52 +866,91 @@
     opacity: 0;
   }
 
-  @media screen and (max-width: 749px) {
-    .dialog-zoomed-gallery {
-      /* Prevent scroll wheel or swipe scrolling */
-      overscroll-behavior: none;
-      scrollbar-width: none;
-      display: flex;
-      scroll-snap-type: x mandatory;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
+  /* One image at a time, fitted to the window, paged with the arrows or thumbnails */
+  .dialog-zoomed-gallery {
+    /* Prevent scroll wheel or swipe scrolling */
+    overscroll-behavior: none;
+    scrollbar-width: none;
+    display: flex;
+    scroll-snap-type: x mandatory;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    height: 100%;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .dialog-zoomed-gallery .product-media-container {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    position: relative;
+  }
+
+  .dialog-zoomed-gallery .product-media-container--image .product-media {
+    aspect-ratio: auto;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .dialog-zoomed-gallery .product-media-container--video,
+  .dialog-zoomed-gallery .product-media-container--external_video {
+    align-content: center;
+  }
+
+  .dialog-zoomed-gallery
+    :is(.product-media-container--video, .product-media-container--external_video, .product-media-container--model)
+    .product-media {
+    aspect-ratio: auto;
+    align-items: center;
+    height: 100%;
+
+    .product-media__image {
       height: 100%;
-
-      &::-webkit-scrollbar {
-        display: none;
-      }
     }
+  }
 
+  .dialog-zoomed-gallery__arrows {
+    z-index: var(--layer-raised);
+
+    .slideshow-control {
+      opacity: 1;
+      margin-inline: var(--padding-lg);
+    }
+  }
+
+  .dialog-zoomed-gallery__dialog:not(:has(.dialog-thumbnails-list__thumbnail)) .dialog-zoomed-gallery__arrows {
+    display: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    /* Keep the image clear of the arrows and the thumbnail rail */
     .dialog-zoomed-gallery .product-media-container {
-      flex: 0 0 100%;
-      scroll-snap-align: start;
-      position: relative;
+      padding-block: var(--padding-lg);
+      padding-inline: calc(var(--minimum-touch-target) + var(--padding-lg) * 2)
+        calc(var(--thumbnail-width) + var(--minimum-touch-target) + var(--padding-lg) * 4);
     }
 
-    .dialog-zoomed-gallery .product-media-container--image .product-media {
-      aspect-ratio: auto;
+    .dialog-zoomed-gallery .product-media__drag-zoom-wrapper {
       height: 100%;
       width: 100%;
-      overflow: hidden;
     }
 
-    .dialog-zoomed-gallery .product-media-container--video,
-    .dialog-zoomed-gallery .product-media-container--external_video {
-      align-content: center;
-    }
-
-    .dialog-zoomed-gallery
-      :is(.product-media-container--video, .product-media-container--external_video, .product-media-container--model)
-      .product-media {
-      aspect-ratio: auto;
-      align-items: center;
+    .dialog-zoomed-gallery .product-media-container--image .product-media__image {
+      width: 100%;
       height: 100%;
-
-      .product-media__image {
-        height: 100%;
-      }
+      object-fit: contain;
     }
 
+    /* Next arrow sits beside the thumbnail rail */
+    .dialog-zoomed-gallery__arrows .slideshow-control--next {
+      margin-inline-end: calc(var(--thumbnail-width) + var(--padding-lg) * 3);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
     .product-media__drag-zoom-wrapper {
       display: flex;
       aspect-ratio: auto;

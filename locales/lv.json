@@ -367,6 +367,8 @@
       "added_to_cart": "Pievienots grozam",
       "add_to_cart_error": "Kļūda, pievienojot grozam",
       "quantity_error_max": "Šim vienumam maksimālais daudzums ir {{ maximum }}",
+      "one_variant_per_product": "Šis produkts jau ir jūsu grozā. Lai izvēlētos citu izmēru, vispirms izņemiet to no groza.",
+      "one_variant_per_product_cart": "Jūsu grozā ir vairāk nekā viens tā paša produkta izmērs. Lai noformētu pirkumu, izņemiet lieko izmēru.",
       "sold_out": "Izpārdots",
       "unavailable": "Nav pieejams",
       "quantity": "Daudzums",

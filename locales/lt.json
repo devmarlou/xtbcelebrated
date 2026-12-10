@@ -374,6 +374,8 @@
       "added_to_cart": "Įdėta į krepšelį",
       "add_to_cart_error": "Dedant į krepšelį įvyko klaida",
       "quantity_error_max": "Nustatytas didžiausias šios prekės kiekis: {{ maximum }}",
+      "one_variant_per_product": "Šis produktas jau yra jūsų krepšelyje. Norėdami pasirinkti kitą dydį, pirmiausia pašalinkite jį iš krepšelio.",
+      "one_variant_per_product_cart": "Jūsų krepšelyje yra daugiau nei vienas to paties produkto dydis. Norėdami apmokėti, pašalinkite papildomą dydį.",
       "sold_out": "Išparduota",
       "unavailable": "Nėra",
       "quantity": "Kiekis",

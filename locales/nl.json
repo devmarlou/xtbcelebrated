@@ -360,6 +360,8 @@
       "added_to_cart": "Toegevoegd aan winkelwagen",
       "add_to_cart_error": "Fout bij het toevoegen aan de winkelwagen",
       "quantity_error_max": "Voor dit artikel geldt een maximum van {{ maximum }}.",
+      "one_variant_per_product": "Dit product zit al in je winkelwagen. Verwijder het eerst uit je winkelwagen om een andere maat te kiezen.",
+      "one_variant_per_product_cart": "Je winkelwagen bevat meer dan één maat van hetzelfde product. Verwijder de extra maat om af te rekenen.",
       "sold_out": "Uitverkocht",
       "unavailable": "Niet beschikbaar",
       "quantity": "Aantal",
