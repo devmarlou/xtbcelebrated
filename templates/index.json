@@ -20,7 +20,7 @@
         "button_link": "/collections/all",
         "button_2_label": "How to order",
         "button_2_link": "/pages/how-to-order",
-        "logo": "shopify://shop_images/xtb-logo_8f8171b3-b6c7-4f07-8902-87f4f9df7add.jpg",
+        "logo": "shopify://shop_images/Logo_1000x170_beige.svg",
         "logo_width": 200,
         "card_title": "CHEERS!",
         "card_pill": "we are xtb",
@@ -527,7 +527,7 @@
     "xtb_callout": {
       "type": "xtb-callout",
       "settings": {
-        "logo": "shopify://shop_images/XTBCelebrated_logo_D_light.svg",
+        "logo": "shopify://shop_images/Logo_1000x170_beige.svg",
         "logo_width": 200,
         "pill": "1 XTB Coin = $1",
         "heading": "Your voucher, your pick.",
