@@ -10,7 +10,6 @@
 {
   "current": {
     "access_enabled": true,
-    "show_second_image_on_hover": false,
     "access_tag": "xtb-access",
     "access_domains": "xtb.com xhub.pro xtb.ae xtb.cl xtb.cz xtb.de xtb.es xtb.fr xtb.hu xtb.it xtb.id xtb.pl xtb.pt xtb.ro xtb.sk xtb.global",
     "access_heading": "Welcome to XTBCelebrated",
@@ -86,6 +85,7 @@
     "currency_code_enabled_product_pages": false,
     "currency_code_enabled_product_cards": false,
     "currency_code_enabled_cart_items": false,
+    "show_second_image_on_hover": false,
     "product_corner_radius": 16,
     "card_corner_radius": 16,
     "show_variant_image": false,
@@ -100,7 +100,7 @@
     "blocks": {
       "309901410185508382": {
         "type": "shopify://apps/inpost-by-progus/blocks/pickup-selection/019e391f-d234-7787-b9a7-7e23ff39626e",
-        "disabled": false,
+        "disabled": true,
         "settings": {}
       }
     },
