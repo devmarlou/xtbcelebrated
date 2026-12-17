@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Most of the project is **store configuration + apps** (Shopify Flow, Shopify Payments), not theme code. Theme work is a reskin plus a Liquid access gate (no Locksmith). Vouchers are created in bulk from a Google Sheet extension (`tools/vouchers`: Apps Script calling the Admin API, see its README). A Flow makes each one single-use by deactivating the card after its order. The sheet's "Deactivate part-used vouchers" menu item is the safety net. `tools/` is not theme code and is excluded by `.shopifyignore`.
 
 ### Confirmed decisions (override the brief where they differ)
-- Carts may exceed the voucher value; employee pays the difference via Shopify Payments (client sign-off pending).
+- Orders may not exceed the voucher value; employees never pay (brief §4, store Terms of service).
 - XTB distributes voucher codes from a CSV export; gift cards are not assigned to customers.
 - No tax or duties collected at checkout. Free shipping everywhere.
 - Prices shown as **"XTB Coins"** (1 coin = 1 USD) via the store money format `{{amount_no_decimals}} XTB Coins`; checkout still shows `$`.
