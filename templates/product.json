@@ -674,9 +674,9 @@
       "settings": {
         "product": "{{ closest.product }}",
         "recommendation_type": "related",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 4,
+        "layout_type": "carousel",
+        "carousel_on_mobile": true,
+        "max_products": 10,
         "columns": 4,
         "mobile_columns": "1",
         "columns_gap": 24,

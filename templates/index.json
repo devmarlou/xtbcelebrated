@@ -135,7 +135,7 @@
         "t3": {
           "type": "text",
           "settings": {
-            "text": "<p>we are xtb</p>",
+            "text": "<p>We Are XTB</p>",
             "width": "fit-content",
             "max_width": "none",
             "alignment": "left",
@@ -494,7 +494,7 @@
           "settings": {
             "icon": "bag",
             "title": "Pick your swag",
-            "text": "<p>Choose your size and colour and add it to your cart. Prices are in XTB Coins.</p>"
+            "text": "<p>Choose your size and add it to your cart. Prices are in XTB Coins.</p>"
           }
         },
         "step_3": {

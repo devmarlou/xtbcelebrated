@@ -249,6 +249,14 @@
     <div class="cart-totals__item cart-totals__tax-note cart-primary-typography">
       {% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %}
     </div>
+    {%- liquid
+      assign cart_option_names = cart.items | map: 'product' | map: 'options' | join: ',' | downcase
+    -%}
+    {% if settings.no_exchanges_notice != blank and cart_option_names contains 'size' %}
+      <p class="cart-totals__item cart-totals__notice cart-primary-typography">
+        <span>{{ settings.no_exchanges_notice }}</span>
+      </p>
+    {% endif %}
   </div>
 </div>
 
@@ -342,6 +350,14 @@
     &:hover {
       text-decoration-color: transparent;
     }
+  }
+
+  .cart-totals__notice {
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px dashed currentColor;
+    border-radius: 12px;
+    font-size: var(--font-size--sm);
   }
 
   .cart-totals__tax-note small {

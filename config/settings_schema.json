@@ -48,6 +48,18 @@
     ]
   },
   {
+    "name": "No exchanges notice",
+    "settings": [
+      {
+        "type": "inline_richtext",
+        "id": "no_exchanges_notice",
+        "label": "Notice",
+        "info": "Shown on product pages with a Size option and in the cart when it holds one. Leave empty to hide.",
+        "default": "<strong>No exchanges:</strong> Please review the size guide carefully and make a mindful choice before ordering."
+      }
+    ]
+  },
+  {
     "name": "t:names.logo_and_favicon",
     "settings": [
       {

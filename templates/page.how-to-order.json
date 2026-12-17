@@ -38,7 +38,7 @@
           "settings": {
             "icon": "bag",
             "title": "Pick your swag",
-            "text": "<p>Choose a product, size and colour, and add it to your cart. Prices are shown in <strong>XTB Coins</strong>.</p>"
+            "text": "<p>Choose a product and size, and add it to your cart. Prices are shown in <strong>XTB Coins</strong>.</p>"
           }
         },
         "s3": {

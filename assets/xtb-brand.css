@@ -575,3 +575,12 @@ theme-drawer[modal] .theme-drawer__dialog::backdrop {
 .card-gallery .quick-add {
   z-index: calc(var(--layer-heightened) + 1);
 }
+
+/* Mobile: line-height 1 cuts off descenders (g, j, y, p) in large headings.
+   html:root beats the :root variables printed later by theme-styles-variables. */
+@media screen and (max-width: 749px) {
+  html:root {
+    --line-height--display-tight: 1.15;
+    --line-height--display-normal: 1.2;
+  }
+}
