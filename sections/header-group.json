@@ -98,23 +98,24 @@
     "blocks_X7JenA": {
       "type": "_blocks",
       "blocks": {
-        "ai_gen_block_6a28a44_DKEPwW": {
-          "type": "ai_gen_block_6a28a44",
+        "ai_gen_block_951fd9f_f8yFhY": {
+          "type": "ai_gen_block_951fd9f",
+          "name": "Sticky announcement V2",
           "settings": {
+            "enabled": true,
             "announcement_text": "First orders ship from February 15",
-            "link": "",
-            "placement": "below",
-            "hide_existing": true,
+            "announcement_link": "",
             "background_color": "{{ settings.color_palette.foreground }}",
             "text_color": "{{ settings.color_palette.background }}",
-            "vertical_spacing": 10,
+            "padding_vertical": 12,
+            "font_size": 14,
             "desktop_width_percent": 100
           },
           "blocks": {}
         }
       },
       "block_order": [
-        "ai_gen_block_6a28a44_DKEPwW"
+        "ai_gen_block_951fd9f_f8yFhY"
       ],
       "name": "Sticky announcement",
       "settings": {
