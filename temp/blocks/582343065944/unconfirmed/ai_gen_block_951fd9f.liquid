@@ -1,0 +1,96 @@
+{% doc %}
+  @prompt
+    Create a new block named Sticky announcement V2 as a replacement for the existing Sticky announcement, not a modification of the old block. Match the current theme styling with editable announcement text, optional link, background and text colors, padding and font size. Critical requirement: the new announcement must remain visibly attached directly below the theme's always-sticky header throughout scrolling on desktop and mobile. Inspect and integrate with the actual theme header structure and sticky behavior. Dynamically track the visible header's bottom edge and height, including resizing, mobile layout and header size changes. Avoid relying on position:sticky within a short section wrapper, which can prevent sticking. Use a robust fixed-position approach if needed, compensating for transformed ancestors. Span the full viewport width without horizontal overflow. Reserve the correct space in normal document flow to prevent layout jumps, overlap or hidden page content. Choose appropriate layering so navigation menus and drawers remain usable. Ensure lifecycle cleanup and reinitialization work in the theme editor. Preserve the existing old block without deleting it; provide an editable enable toggle on V2 so the merchant can switch versions without duplicate visible announcements. Verify scrolling behavior, not just initial placement.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-sticky-announcement-{{ ai_gen_id }} { display: block; width: {{ block.settings.desktop_width_percent }}%; max-width: 100%; }
+  .ai-sticky-announcement-{{ ai_gen_id }}__spacer { display: block; height: 0; }
+  .ai-sticky-announcement-{{ ai_gen_id }}__bar { position: fixed; top: var(--ai-header-bottom-{{ ai_gen_id }}, 0px); left: 0; z-index: 40; width: 100vw; max-width: 100%; box-sizing: border-box; padding: {{ block.settings.padding_vertical }}px 20px; background: {{ block.settings.background_color }}; color: {{ block.settings.text_color }}; font-size: {{ block.settings.font_size }}px; line-height: 1.35; text-align: center; overflow-wrap: anywhere; }
+  .ai-sticky-announcement-{{ ai_gen_id }}__bar a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+  .ai-sticky-announcement-{{ ai_gen_id }}__bar a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media screen and (max-width: 749px) { .ai-sticky-announcement-{{ ai_gen_id }}__bar { padding-right: 16px; padding-left: 16px; } }
+{% endstyle %}
+
+<sticky-announcement-{{ ai_gen_id }} class="ai-sticky-announcement-{{ ai_gen_id }}" data-enabled="{{ block.settings.enabled }}" {{ block.shopify_attributes }}>
+  <span class="ai-sticky-announcement-{{ ai_gen_id }}__spacer" aria-hidden="true"></span>
+  {% if block.settings.enabled %}
+    <div class="ai-sticky-announcement-{{ ai_gen_id }}__bar" role="region" aria-label="Announcement">
+      {% if block.settings.announcement_link != blank %}<a href="{{ block.settings.announcement_link }}">{{ block.settings.announcement_text | escape }}</a>{% else %}{{ block.settings.announcement_text | escape }}{% endif %}
+    </div>
+  {% endif %}
+</sticky-announcement-{{ ai_gen_id }}>
+
+<script>
+  (() => {
+    const tag = 'sticky-announcement-{{ ai_gen_id }}';
+    if (customElements.get(tag)) return;
+    class StickyAnnouncement extends HTMLElement {
+      connectedCallback() {
+        this.bar = this.querySelector('.ai-sticky-announcement-{{ ai_gen_id }}__bar');
+        this.spacer = this.querySelector('.ai-sticky-announcement-{{ ai_gen_id }}__spacer');
+        if (!this.bar || this.dataset.enabled !== 'true') return;
+        this.headerSelector = 'sticky-header, header-component, .header-wrapper, #shopify-section-header, [id*="shopify-section-sections--"][id*="__header"]';
+        this.update = this.update.bind(this);
+        this.resizeObserver = new ResizeObserver(this.update);
+        this.resizeObserver.observe(this.bar);
+        this.findHeader();
+        window.addEventListener('scroll', this.update, { passive: true });
+        window.addEventListener('resize', this.update, { passive: true });
+        this.editorHandler = (event) => { if (event.detail && event.detail.sectionId) this.findHeader(); this.update(); };
+        document.addEventListener('shopify:section:load', this.editorHandler);
+        document.addEventListener('shopify:section:unload', this.editorHandler);
+        this.update();
+      }
+      findHeader() {
+        if (this.headerObserver) this.headerObserver.disconnect();
+        this.header = document.querySelector(this.headerSelector);
+        if (this.header) {
+          this.headerObserver = new ResizeObserver(this.update);
+          this.headerObserver.observe(this.header);
+        }
+      }
+      update() {
+        if (!this.bar || !this.isConnected) return;
+        if (!this.header || !this.header.isConnected) this.findHeader();
+        let bottom = 0;
+        if (this.header) {
+          const rect = this.header.getBoundingClientRect();
+          const style = getComputedStyle(this.header);
+          if (rect.height > 0 && (style.position === 'fixed' || style.position === 'sticky' || rect.top <= 0)) bottom = Math.max(0, rect.bottom);
+        }
+        this.bar.style.setProperty('--ai-header-bottom-{{ ai_gen_id }}', `${bottom}px`);
+        const height = this.bar.getBoundingClientRect().height;
+        this.spacer.style.height = `${height}px`;
+      }
+      disconnectedCallback() {
+        window.removeEventListener('scroll', this.update);
+        window.removeEventListener('resize', this.update);
+        document.removeEventListener('shopify:section:load', this.editorHandler);
+        document.removeEventListener('shopify:section:unload', this.editorHandler);
+        if (this.resizeObserver) this.resizeObserver.disconnect();
+        if (this.headerObserver) this.headerObserver.disconnect();
+      }
+    }
+    customElements.define(tag, StickyAnnouncement);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Sticky announcement V2",
+  "tag": null,
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Enable announcement", "default": true },
+    { "type": "text", "id": "announcement_text", "label": "Announcement text", "default": "Welcome to our store" },
+    { "type": "url", "id": "announcement_link", "label": "Optional link" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#C20100" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#FFFFFF" },
+    { "type": "range", "id": "padding_vertical", "label": "Vertical padding", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 12 },
+    { "type": "range", "id": "font_size", "label": "Font size", "min": 12, "max": 24, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "desktop_width_percent", "label": "Desktop width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 }
+  ],
+  "presets": [{ "name": "Sticky announcement V2" }]
+}
+{% endschema %}
