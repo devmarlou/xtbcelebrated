@@ -1,0 +1,116 @@
+{% doc %}
+  @prompt
+    Create a separate Sticky Announcement Bar matching the current theme's announcement bar styling. Keep announcement text, optional link, colors and spacing editable. Add a placement control for above the header or immediately below the header, defaulting to above. Keep the announcement visible while shoppers scroll on desktop and mobile. Integrate with the theme's existing sticky header behavior, account for header height changes, and prevent overlap with navigation or page content and avoid layout jumps. Do not display duplicate announcements. Preserve the existing announcement bar and allow this separate bar to be used in its place.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-sticky-announcement-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    position: relative;
+    z-index: 50;
+  }
+  .ai-sticky-announcement-{{ ai_gen_id }}__bar {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 40px;
+    padding: {{ block.settings.vertical_spacing }}px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: {{ block.settings.background_color }};
+    color: {{ block.settings.text_color }};
+    font-family: var(--font-body--family, inherit);
+    font-size: {{ block.settings.font_size }}px;
+    line-height: 1.35;
+  }
+  .ai-sticky-announcement-{{ ai_gen_id }}__bar a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .ai-sticky-announcement-{{ ai_gen_id }}__bar a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  .ai-sticky-announcement-{{ ai_gen_id }}__placeholder { display: none; width: 100%; }
+  @media (max-width: 749px) {
+    .ai-sticky-announcement-{{ ai_gen_id }}__bar { padding-left: 14px; padding-right: 14px; }
+  }
+{% endstyle %}
+
+<sticky-announcement-{{ ai_gen_id }} class="ai-sticky-announcement-{{ ai_gen_id }}" data-placement="{{ block.settings.placement }}" data-hide-existing="{{ block.settings.hide_existing }}" {{ block.shopify_attributes }}>
+  <div class="ai-sticky-announcement-{{ ai_gen_id }}__placeholder" aria-hidden="true"></div>
+  <div class="ai-sticky-announcement-{{ ai_gen_id }}__bar" role="region" aria-label="Announcement">
+    {% if block.settings.link != blank %}<a href="{{ block.settings.link }}">{{ block.settings.message | escape }}</a>{% else %}{{ block.settings.message | escape }}{% endif %}
+  </div>
+</sticky-announcement-{{ ai_gen_id }}>
+
+<script>
+  (() => {
+    const tag = 'sticky-announcement-{{ ai_gen_id }}';
+    if (customElements.get(tag)) return;
+    class StickyAnnouncement extends HTMLElement {
+      connectedCallback() {
+        this.bar = this.querySelector('.ai-sticky-announcement-{{ ai_gen_id }}__bar');
+        this.placeholder = this.querySelector('.ai-sticky-announcement-{{ ai_gen_id }}__placeholder');
+        this.header = document.querySelector('header-component, sticky-header, #shopify-section-header, .shopify-section-group-header-group');
+        if (this.dataset.hideExisting === 'true') {
+          document.querySelectorAll('.announcement-bar, [class*="announcement-bar"]') .forEach((item) => {
+            if (!this.contains(item)) item.hidden = true;
+          });
+        }
+        this.update = this.update.bind(this);
+        this.resizeObserver = new ResizeObserver(this.update);
+        this.resizeObserver.observe(this);
+        if (this.header) this.resizeObserver.observe(this.header);
+        window.addEventListener('scroll', this.update, { passive: true });
+        window.addEventListener('resize', this.update, { passive: true });
+        this.update();
+      }
+      disconnectedCallback() {
+        window.removeEventListener('scroll', this.update);
+        window.removeEventListener('resize', this.update);
+        if (this.resizeObserver) this.resizeObserver.disconnect();
+      }
+      update() {
+        if (!this.bar || !this.placeholder) return;
+        const barHeight = this.bar.getBoundingClientRect().height;
+        this.placeholder.style.height = barHeight + 'px';
+        const headerRect = this.header ? this.header.getBoundingClientRect() : null;
+        let top = 0;
+        if (this.dataset.placement === 'below' && headerRect) top = Math.max(0, headerRect.bottom);
+        else if (headerRect && headerRect.bottom > 0 && headerRect.top <= 0) top = Math.max(0, headerRect.bottom);
+        this.bar.style.position = 'fixed';
+        this.bar.style.top = top + 'px';
+        this.bar.style.left = '0';
+        this.bar.style.right = '0';
+        this.bar.style.zIndex = '50';
+        this.placeholder.style.display = 'block';
+      }
+    }
+    customElements.define(tag, StickyAnnouncement);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Sticky announcement bar",
+  "settings": [
+    {"type":"text","id":"message","label":"Announcement text","default":"A special thank-you for our community"},
+    {"type":"url","id":"link","label":"Optional link"},
+    {"type":"select","id":"placement","label":"Placement","options":[{"value":"above","label":"Above header"},{"value":"below","label":"Below header"}],"default":"above"},
+    {"type":"checkbox","id":"hide_existing","label":"Hide existing announcement bars","default":false,"info":"Enable when using this bar in place of the theme announcement bar."},
+    {"type":"color","id":"background_color","label":"Background","default":"#C20100"},
+    {"type":"color","id":"text_color","label":"Text","default":"#FFFFFF"},
+    {"type":"range","id":"font_size","label":"Text size","min":12,"max":24,"step":1,"unit":"px","default":14},
+    {"type":"range","id":"vertical_spacing","label":"Vertical spacing","min":4,"max":24,"step":2,"unit":"px","default":10},
+    {"type":"range","id":"desktop_width_percent","label":"Desktop width","min":50,"max":100,"step":5,"unit":"%","default":100}
+  ],
+  "presets": [{"name":"Sticky announcement bar"}],
+  "tag": null
+}
+{% endschema %}
