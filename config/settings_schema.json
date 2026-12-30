@@ -60,6 +60,18 @@
     ]
   },
   {
+    "name": "First Shipping notice",
+    "settings": [
+      {
+        "type": "inline_richtext",
+        "id": "first_shipping_notice",
+        "label": "Notice",
+        "info": "Shown on product pages with a Size option and in the cart when it holds one. Leave empty to hide.",
+        "default": "<strong>First orders:</strong> ship from February 15"
+      }
+    ]
+  },
+  {
     "name": "t:names.logo_and_favicon",
     "settings": [
       {
