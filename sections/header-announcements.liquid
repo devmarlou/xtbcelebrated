@@ -1,4 +1,13 @@
-{% if section.blocks.size > 1 %}
+{% liquid
+  assign sticky = section.settings.sticky
+  assign position = section.settings.position
+  assign track_height = false
+  if sticky and position == 'above'
+    assign track_height = true
+  endif
+%}
+
+{% if section.blocks.size > 1 or track_height %}
   <script
     src="{{ 'announcement-bar.js' | asset_url }}"
     type="module"
@@ -10,7 +19,7 @@
 
 <div class="section-background color-custom-{{ section.id }}"></div>
 <aside
-  class="announcement-bar spacing-style section section--{{ section.settings.section_width }} color-custom-{{ section.id }}"
+  class="announcement-bar announcement-bar--{{ position }}{% if sticky %} announcement-bar--sticky{% endif %} spacing-style section section--{{ section.settings.section_width }} color-custom-{{ section.id }}"
   style="{% render 'spacing-padding', settings: section.settings %}; --border-bottom-width: {{ section.settings.divider_width }}px;{% if section.settings.divider_color != blank %} --color-border: {{ section.settings.divider_color }};{% endif %}"
 >
   {% liquid
@@ -24,6 +33,9 @@
 
   <announcement-bar-component
     class="announcement-bar__slider"
+    {% if track_height %}
+      track-height
+    {% endif %}
     {% if autoplay == true %}
       autoplay="{{ section.settings.speed }}" aria-live="polite"
     {% endif %}
@@ -41,6 +53,44 @@
 {% stylesheet %}
   .announcement-bar {
     border-block-end: var(--border-bottom-width) solid var(--color-border);
+  }
+
+  /*
+   * Placement and stickiness. With #header-group as `display: contents`, each group section is
+   * a flex item of .page-wrapper, so `order` sets above/below regardless of the editor order and
+   * `position: sticky` holds for the whole page instead of only the group's height.
+   */
+  #header-group:has(.announcement-bar) {
+    display: contents;
+
+    .header-section {
+      order: -2;
+    }
+
+    .shopify-section:has(> .announcement-bar) {
+      order: -1;
+    }
+
+    .shopify-section:has(> .announcement-bar--above) {
+      order: -3;
+    }
+  }
+
+  .shopify-section:has(> .announcement-bar--sticky) {
+    position: sticky;
+    top: 0;
+    z-index: var(--layer-header-menu);
+  }
+
+  /* Below: sit under the header while it is stuck. */
+  body:has(#header-component:is([sticky='always'], [data-sticky-state='active']))
+    .shopify-section:has(> .announcement-bar--sticky.announcement-bar--below) {
+    top: calc(var(--header-height) - 1px);
+  }
+
+  /* Above: push the stuck header down by the bar's height (set by announcement-bar.js). */
+  body:has(.announcement-bar--sticky.announcement-bar--above) .header-section:has(> #header-component[sticky]) {
+    top: var(--announcement-bar-height, 0px);
   }
 
   .announcement-bar__slider {
@@ -146,6 +196,28 @@
       "max": 10,
       "default": 5,
       "unit": "sec"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Stick to header on scroll",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Position",
+      "options": [
+        {
+          "value": "above",
+          "label": "Above navigation"
+        },
+        {
+          "value": "below",
+          "label": "Below navigation"
+        }
+      ],
+      "default": "below"
     },
     {
       "type": "header",

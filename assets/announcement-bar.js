@@ -21,6 +21,15 @@ export class AnnouncementBar extends Component {
    */
   #interval = undefined;
 
+  /**
+   * Publishes the section's height as `--announcement-bar-height` when the bar sticks above the
+   * header (`track-height` attribute), so the sticky header can sit below it.
+   */
+  #resizeObserver = new ResizeObserver(([entry]) => {
+    const height = Math.round(entry?.borderBoxSize[0]?.blockSize ?? 0);
+    document.body.style.setProperty('--announcement-bar-height', `${height}px`);
+  });
+
   connectedCallback() {
     super.connectedCallback();
 
@@ -28,7 +37,19 @@ export class AnnouncementBar extends Component {
     this.addEventListener('mouseleave', this.resume);
     document.addEventListener('visibilitychange', this.#handleVisibilityChange);
 
+    const section = this.closest('.shopify-section');
+    if (this.hasAttribute('track-height') && section) this.#resizeObserver.observe(section);
+
     this.play();
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+
+    this.suspend();
+    document.removeEventListener('visibilitychange', this.#handleVisibilityChange);
+    this.#resizeObserver.disconnect();
+    document.body.style.removeProperty('--announcement-bar-height');
   }
 
   next() {
