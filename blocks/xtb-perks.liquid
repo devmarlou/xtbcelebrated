@@ -1,11 +1,7 @@
 {%- doc -%}
   Short list of store perks (free shipping, voucher, coin rate) for the product page.
-  Adds the no-exchanges notice when the product has a Size option.
+  Adds the no-exchanges notice.
 {%- enddoc -%}
-
-{%- liquid
-  assign option_names = closest.product.options | join: ',' | downcase
--%}
 
 <ul
   class="xtb-perks"
@@ -30,7 +26,7 @@
       <span>{{ block.settings.perk_coins }}</span>
     </li>
   {%- endif -%}
-  {%- if settings.no_exchanges_notice != blank and option_names contains 'size' -%}
+  {%- if settings.no_exchanges_notice != blank -%}
     <li class="xtb-perks__item">
       <svg class="xtb-perks__icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 11a10 10 0 0 1 17 2M24 21a10 10 0 0 1-17-2"/><path d="M25 7v6h-6M7 25v-6h6"/></svg>
       <span>{{ settings.no_exchanges_notice }}</span>

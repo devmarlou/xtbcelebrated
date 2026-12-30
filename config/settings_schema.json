@@ -54,7 +54,7 @@
         "type": "inline_richtext",
         "id": "no_exchanges_notice",
         "label": "Notice",
-        "info": "Shown on product pages with a Size option and in the cart when it holds one. Leave empty to hide.",
+        "info": "Shown on product pages and in the cart. Leave empty to hide.",
         "default": "<strong>No exchanges:</strong> Please review the size guide carefully and make a mindful choice before ordering."
       }
     ]
@@ -66,7 +66,7 @@
         "type": "inline_richtext",
         "id": "first_shipping_notice",
         "label": "Notice",
-        "info": "Shown on product pages with a Size option and in the cart when it holds one. Leave empty to hide.",
+        "info": "Shown in the cart. Leave empty to hide.",
         "default": "<strong>First orders</strong> ship from February 15"
       }
     ]
