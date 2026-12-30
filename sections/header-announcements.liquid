@@ -1,13 +1,4 @@
-{% liquid
-  assign sticky = section.settings.sticky
-  assign position = section.settings.position
-  assign track_height = false
-  if sticky and position == 'above'
-    assign track_height = true
-  endif
-%}
-
-{% if section.blocks.size > 1 or track_height %}
+{% if section.blocks.size > 1 %}
   <script
     src="{{ 'announcement-bar.js' | asset_url }}"
     type="module"
@@ -19,7 +10,7 @@
 
 <div class="section-background color-custom-{{ section.id }}"></div>
 <aside
-  class="announcement-bar announcement-bar--{{ position }}{% if sticky %} announcement-bar--sticky{% endif %} spacing-style section section--{{ section.settings.section_width }} color-custom-{{ section.id }}"
+  class="announcement-bar announcement-bar--{{ section.settings.position }}{% if section.settings.sticky %} announcement-bar--sticky{% endif %} spacing-style section section--{{ section.settings.section_width }} color-custom-{{ section.id }}"
   style="{% render 'spacing-padding', settings: section.settings %}; --border-bottom-width: {{ section.settings.divider_width }}px;{% if section.settings.divider_color != blank %} --color-border: {{ section.settings.divider_color }};{% endif %}"
 >
   {% liquid
@@ -33,9 +24,6 @@
 
   <announcement-bar-component
     class="announcement-bar__slider"
-    {% if track_height %}
-      track-height
-    {% endif %}
     {% if autoplay == true %}
       autoplay="{{ section.settings.speed }}" aria-live="polite"
     {% endif %}
@@ -56,12 +44,13 @@
   }
 
   /*
-   * Placement and stickiness. With #header-group as `display: contents`, each group section is
-   * a flex item of .page-wrapper, so `order` sets above/below regardless of the editor order and
-   * `position: sticky` holds for the whole page instead of only the group's height.
+   * Placement: #header-group becomes a flex column so `order` puts the bar above or below the
+   * header regardless of the editor order. The `:has(> .header-section > #header-component)`
+   * part outranks header.liquid's `display: contents` rule for sticky headers.
    */
-  #header-group:has(.announcement-bar) {
-    display: contents;
+  #header-group:has(> .header-section > #header-component):has(.announcement-bar) {
+    display: flex;
+    flex-direction: column;
 
     .header-section {
       order: -2;
@@ -76,21 +65,19 @@
     }
   }
 
-  .shopify-section:has(> .announcement-bar--sticky) {
+  /*
+   * Sticky: the whole group sticks as one unit (it is a direct child of .page-wrapper, the scroll
+   * container), so the header and bar stay together with no measured offsets.
+   */
+  #header-group:has(> .header-section > #header-component):has(.announcement-bar--sticky) {
     position: sticky;
     top: 0;
-    z-index: var(--layer-header-menu);
-  }
+    z-index: var(--layer-menu-drawer);
 
-  /* Below: sit under the header while it is stuck. */
-  body:has(#header-component:is([sticky='always'], [data-sticky-state='active']))
-    .shopify-section:has(> .announcement-bar--sticky.announcement-bar--below) {
-    top: calc(var(--header-height) - 1px);
-  }
-
-  /* Above: push the stuck header down by the bar's height (set by announcement-bar.js). */
-  body:has(.announcement-bar--sticky.announcement-bar--above) .header-section:has(> #header-component[sticky]) {
-    top: var(--announcement-bar-height, 0px);
+    > .header-section:has(> #header-component) {
+      position: relative;
+      top: auto;
+    }
   }
 
   .announcement-bar__slider {
