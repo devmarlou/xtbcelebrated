@@ -95,61 +95,41 @@
         "text_color_transparent_collection": ""
       }
     },
-    "blocks_X7JenA": {
-      "type": "_blocks",
+    "header_announcements_iYE9jR": {
+      "type": "header-announcements",
       "blocks": {
-        "ai_gen_block_951fd9f_f8yFhY": {
-          "type": "ai_gen_block_951fd9f",
-          "name": "Sticky announcement V2",
+        "announcement_YzxwHH": {
+          "type": "_announcement",
           "settings": {
-            "enabled": true,
-            "announcement_text": "First orders ship from February 15",
-            "announcement_link": "",
-            "background_color": "{{ settings.color_palette.foreground }}",
-            "text_color": "{{ settings.color_palette.background }}",
-            "padding_vertical": 12,
-            "font_size": 14,
-            "desktop_width_percent": 100
+            "text": "First orders ship from February 15",
+            "link": "",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none",
+            "text_color": ""
           },
           "blocks": {}
         }
       },
       "block_order": [
-        "ai_gen_block_951fd9f_f8yFhY"
+        "announcement_YzxwHH"
       ],
-      "name": "Sticky announcement",
+      "name": "t:names.announcement_bar",
       "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 12,
-        "section_width": "full-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "background_media": "none",
-        "background_color": "",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_color": "",
-        "border_radius": 0,
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "speed": 5,
+        "section_width": "page-width",
+        "background_color": "{{ settings.color_palette.foreground }}",
+        "divider_width": 0,
+        "divider_color": "",
+        "padding-block-start": 15,
+        "padding-block-end": 15
       }
     }
   },
   "order": [
     "header_section",
-    "blocks_X7JenA"
+    "header_announcements_iYE9jR"
   ]
 }
