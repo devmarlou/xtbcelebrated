@@ -94,42 +94,9 @@
         "collection_inverse_logo": false,
         "text_color_transparent_collection": ""
       }
-    },
-    "header_announcements_dqQiba": {
-      "type": "header-announcements",
-      "blocks": {
-        "announcement_XGxLxL": {
-          "type": "_announcement",
-          "settings": {
-            "text": "First orders ship from February 15",
-            "link": "",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "weight": "",
-            "letter_spacing": "normal",
-            "case": "none",
-            "text_color": "{{ settings.color_palette.background }}"
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "announcement_XGxLxL"
-      ],
-      "name": "t:names.announcement_bar",
-      "settings": {
-        "speed": 5,
-        "section_width": "page-width",
-        "background_color": "{{ settings.color_palette.foreground }}",
-        "divider_width": 0,
-        "divider_color": "",
-        "padding-block-start": 15,
-        "padding-block-end": 15
-      }
     }
   },
   "order": [
-    "header_section",
-    "header_announcements_dqQiba"
+    "header_section"
   ]
 }
