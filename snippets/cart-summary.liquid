@@ -257,6 +257,12 @@
         <span>{{ settings.no_exchanges_notice }}</span>
       </p>
     {% endif %}
+    
+    {% if settings.first_shipping_notice != blank and cart_option_names contains 'size' %}
+      <p class="cart-totals__item cart-totals__notice cart-primary-typography">
+        <span>{{ settings.first_shipping_notice }}</span>
+      </p>
+    {% endif %}
   </div>
 </div>
 
