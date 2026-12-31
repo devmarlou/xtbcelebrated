@@ -48,8 +48,15 @@
     ]
   },
   {
-    "name": "Voucher limit",
+    "name": "Voucher",
     "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_cart_voucher",
+        "label": "Ask for the voucher in the cart",
+        "info": "Shows a voucher field in the cart. Checkout stays locked until the voucher covers the cart total.",
+        "default": true
+      },
       {
         "type": "number",
         "id": "voucher_limit",

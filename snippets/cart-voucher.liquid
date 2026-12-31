@@ -1,0 +1,226 @@
+{%- doc -%}
+  Voucher (gift card) field for the cart. Applies the code to the cart, so it is already on the order at checkout.
+  Gift cards aren't available in Liquid: cart-voucher.js loads the applied voucher and unlocks the checkout button
+  (`data-voucher-gate`) once the voucher covers the cart total.
+
+  @param {string} [section_id] - The section ID, used to keep the input ID unique.
+
+  @example
+  {% render 'cart-voucher', section_id: section.id %}
+{%- enddoc -%}
+
+{% liquid
+  assign input_id = 'cart-voucher-' | append: section_id
+%}
+
+<cart-voucher-component
+  class="cart-voucher"
+  data-skip-subtree-update
+>
+  <div
+    class="cart-voucher__box"
+    ref="box"
+    data-state="loading"
+  >
+    <form
+      class="cart-voucher__form"
+      on:submit="/apply"
+      onsubmit="return false;"
+    >
+      <label
+        class="cart-voucher__label"
+        for="{{ input_id }}"
+      >
+        <svg
+          class="cart-voucher__icon"
+          viewBox="0 0 32 32"
+          aria-hidden="true"
+        >
+          <path d="M4 9h24v5a2 2 0 0 0 0 4v5H4v-5a2 2 0 0 0 0-4z"/><path d="M19 9v14" stroke-dasharray="2 3"/>
+        </svg>
+        {{ 'content.voucher_label' | t }}
+      </label>
+      <p
+        class="cart-voucher__hint"
+        id="{{ input_id }}-hint"
+      >
+        {{ 'content.voucher_hint' | t }}
+      </p>
+      <div class="cart-voucher__row">
+        <input
+          id="{{ input_id }}"
+          class="cart-voucher__input"
+          type="text"
+          name="voucher"
+          placeholder="{{ 'content.voucher_placeholder' | t }}"
+          aria-describedby="{{ input_id }}-hint"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          required
+          ref="input"
+        >
+        <button
+          class="cart-voucher__button button"
+          type="submit"
+        >
+          {{ 'actions.apply' | t }}
+        </button>
+      </div>
+    </form>
+
+    <div class="cart-voucher__applied">
+      <span class="cart-voucher__check">{{- 'icon-checkmark.svg' | inline_asset_content -}}</span>
+      <span
+        ref="appliedText"
+        data-template="{{ 'content.voucher_applied' | t: last_characters: '[code]' | escape }}"
+      ></span>
+      <button
+        class="cart-voucher__remove button-unstyled"
+        type="button"
+        on:click="/remove"
+      >
+        {{ 'content.voucher_remove' | t }}
+      </button>
+    </div>
+
+    <p
+      class="cart-voucher__message"
+      role="status"
+      ref="message"
+      data-covered="{{ 'content.voucher_covered' | t | escape }}"
+      data-short="{{ 'content.voucher_short' | t | escape }}"
+      data-invalid="{{ 'content.voucher_invalid' | t | escape }}"
+      data-unavailable="{{ 'content.voucher_unavailable' | t | escape }}"
+    ></p>
+  </div>
+</cart-voucher-component>
+
+{% stylesheet %}
+  .cart-voucher {
+    display: block;
+    width: 100%;
+  }
+
+  .cart-voucher__box {
+    display: grid;
+    gap: 8px;
+    padding: 16px;
+    border: 2px solid var(--xtb-red);
+    border-radius: 14px;
+    background: var(--xtb-cream);
+    color: var(--xtb-ink);
+    box-shadow: 4px 4px 0 var(--xtb-red);
+    margin-block-end: 6px;
+  }
+
+  .cart-voucher__box[data-state='covered'] {
+    border-color: var(--xtb-ink);
+    box-shadow: 4px 4px 0 var(--xtb-ink);
+  }
+
+  .cart-voucher__box:is([data-state='loading'], [data-state='busy']) {
+    opacity: 0.6;
+  }
+
+  .cart-voucher__box:is([data-state='covered'], [data-state='short']) .cart-voucher__form,
+  .cart-voucher__box:not([data-state='covered'], [data-state='short']) .cart-voucher__applied,
+  .cart-voucher__message:empty {
+    display: none;
+  }
+
+  .cart-voucher__form {
+    display: grid;
+    gap: 8px;
+  }
+
+  .cart-voucher__label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--font-size--lg, 1.125rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .cart-voucher__icon {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: var(--xtb-red);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .cart-voucher__hint,
+  .cart-voucher__message {
+    margin: 0;
+    font-size: var(--font-size--sm, 0.875rem);
+    line-height: 1.35;
+  }
+
+  .cart-voucher__box:is([data-state='invalid'], [data-state='short'], [data-state='unavailable'])
+    .cart-voucher__message {
+    color: var(--xtb-red);
+    font-weight: 700;
+  }
+
+  .cart-voucher__row {
+    display: flex;
+    gap: 8px;
+  }
+
+  /* 16px keeps iOS from zooming in when the field gets focus */
+  .cart-voucher__input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding-inline: 14px;
+    border: 2px solid var(--xtb-ink);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--xtb-ink);
+    font-size: 16px;
+    text-transform: uppercase;
+  }
+
+  .cart-voucher__input::placeholder {
+    text-transform: none;
+    color: rgb(var(--xtb-ink-rgb) / 0.6);
+  }
+
+  .cart-voucher__button {
+    flex-shrink: 0;
+    height: 48px;
+    padding-inline: 20px;
+  }
+
+  .cart-voucher__applied {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+  }
+
+  .cart-voucher__check {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+  }
+
+  .cart-voucher__check svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .cart-voucher__remove {
+    margin-inline-start: auto;
+    min-height: 32px;
+    color: inherit;
+    font-size: var(--font-size--sm, 0.875rem);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+{% endstylesheet %}

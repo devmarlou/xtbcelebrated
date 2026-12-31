@@ -282,6 +282,12 @@
   if cart == empty or has_repeated_product or is_over_voucher_limit
     assign is_checkout_blocked = true
   endif
+
+  # cart-voucher.js unlocks the button once a voucher covers the total
+  assign needs_voucher = false
+  if settings.show_cart_voucher and is_checkout_blocked == false
+    assign needs_voucher = true
+  endif
 -%}
 
 <div class="cart__ctas">
@@ -302,12 +308,19 @@
       {{ 'content.cart_over_voucher_limit' | t: limit: voucher_limit_money }}
     </p>
   {% endif %}
+  {% if settings.show_cart_voucher and cart != empty %}
+    {% render 'cart-voucher', section_id: section_id %}
+  {% endif %}
   <button
     type="submit"
     id="checkout"
     class="cart__checkout-button button"
     name="checkout"
-    {% if is_checkout_blocked %}
+    data-cart-total="{{ cart.total_price }}"
+    {% if needs_voucher %}
+      data-voucher-gate
+    {% endif %}
+    {% if is_checkout_blocked or needs_voucher %}
       disabled
     {% endif %}
     form="cart-form"
@@ -317,7 +330,7 @@
     </span>
   </button>
 
-  {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons and is_checkout_blocked == false %}
+  {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons and is_checkout_blocked == false and needs_voucher == false %}
     <div
       class="
         additional-checkout-buttons
