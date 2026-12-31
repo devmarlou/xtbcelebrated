@@ -73,7 +73,7 @@
       <span class="cart-voucher__check">{{- 'icon-checkmark.svg' | inline_asset_content -}}</span>
       <span
         ref="appliedText"
-        data-template="{{ 'content.voucher_applied' | t: last_characters: '[code]' | escape }}"
+        data-template="{{ 'content.voucher_applied' | t: last_characters: '[code]' | escape_once }}"
       ></span>
       <button
         class="cart-voucher__remove button-unstyled"
@@ -88,10 +88,10 @@
       class="cart-voucher__message"
       role="status"
       ref="message"
-      data-covered="{{ 'content.voucher_covered' | t | escape }}"
-      data-short="{{ 'content.voucher_short' | t | escape }}"
-      data-invalid="{{ 'content.voucher_invalid' | t | escape }}"
-      data-unavailable="{{ 'content.voucher_unavailable' | t | escape }}"
+      data-covered="{{ 'content.voucher_covered' | t | escape_once }}"
+      data-short="{{ 'content.voucher_short' | t | escape_once }}"
+      data-invalid="{{ 'content.voucher_invalid' | t | escape_once }}"
+      data-unavailable="{{ 'content.voucher_unavailable' | t | escape_once }}"
     ></p>
   </div>
 </cart-voucher-component>
