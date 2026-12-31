@@ -41,6 +41,8 @@ const voucher = {
   status: 'loading',
   /** The cart total, in cents, that `cards` was loaded for. */
   total: -1,
+  /** @type {VoucherState} */
+  settledState: 'loading',
   request: 0,
 
   /**
@@ -66,6 +68,7 @@ const voucher = {
       this.cards = [];
       this.status = 'unavailable';
     }
+    this.settledState = this.state;
     this.render();
   },
 
@@ -92,6 +95,8 @@ const voucher = {
 
   /** @returns {VoucherState} */
   get state() {
+    // Keep showing the applied voucher while it's checked against a new total.
+    if (this.status === 'loading' && this.cards.length) return this.settledState;
     if (this.status !== 'ready') return this.status;
     if (!this.cards.length) return 'empty';
 
@@ -185,7 +190,7 @@ class CartVoucher extends Component {
     // If the voucher can't be checked, let the employee enter it at checkout instead.
     const button = this.#button;
     if (!button?.hasAttribute('data-voucher-gate')) return;
-    const locked = state !== 'covered' && state !== 'unavailable';
+    const locked = voucher.status !== 'unavailable' && !(voucher.status === 'ready' && state === 'covered');
     if (button.disabled !== locked) button.disabled = locked;
   }
 
