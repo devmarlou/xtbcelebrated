@@ -183,6 +183,7 @@
     "account_profile": "Profile",
     "blog_details_separator": "|",
     "cart_estimated_total": "Estimated total",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "cart_title": "Cart",
     "cart_subtotal": "Subtotal",
     "cart_total": "Cart total",

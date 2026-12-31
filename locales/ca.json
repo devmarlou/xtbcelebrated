@@ -159,6 +159,7 @@
     "account_profile": "Perfil",
     "blog_details_separator": "|",
     "cart_estimated_total": "Total estimat",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "cart_title": "Carretó",
     "cart_subtotal": "Total parcial",
     "cart_total": "Total del carretó",

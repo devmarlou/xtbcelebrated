@@ -145,6 +145,7 @@
     "quantity": "Ilość",
     "product_total": "Produkt łącznie",
     "cart_estimated_total": "Przewidywana suma",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "seller_note": "Instrukcje specjalne",
     "cart_subtotal": "Suma częściowa",
     "discounts": "Rabaty",

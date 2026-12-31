@@ -159,6 +159,7 @@
     "account_profile": "ప్రొఫైల్",
     "blog_details_separator": "|",
     "cart_estimated_total": "అంచనా వేసిన మొత్తం",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "cart_title": "కార్ట్",
     "cart_subtotal": "ఉపమొత్తం",
     "cart_total": "కార్ట్ మొత్తం",

@@ -159,6 +159,7 @@
     "account_profile": "Profila",
     "blog_details_separator": "|",
     "cart_estimated_total": "Zenbatetsitako guztizkoa",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "cart_title": "Saskia",
     "cart_subtotal": "Guztizko partziala",
     "cart_total": "Saskiaren guztizkoa",

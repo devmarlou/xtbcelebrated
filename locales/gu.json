@@ -159,6 +159,7 @@
     "account_profile": "પ્રોફાઇલ",
     "blog_details_separator": "|",
     "cart_estimated_total": "અંદાજિત કુલ રકમ",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "cart_title": "કાર્ટ",
     "cart_subtotal": "પેટા સરવાળો",
     "cart_total": "કાર્ટની કુલ રકમ",

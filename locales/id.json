@@ -141,6 +141,7 @@
     "quantity": "Jumlah",
     "product_total": "Total produk",
     "cart_estimated_total": "Estimasi total",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "seller_note": "Instruksi khusus",
     "cart_subtotal": "Subtotal",
     "discounts": "Diskon",

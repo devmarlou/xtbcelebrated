@@ -141,6 +141,7 @@
     "quantity": "Määrä",
     "product_total": "Tuote yhteensä",
     "cart_estimated_total": "Arvioitu kokonaishinta",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "seller_note": "Erityisohjeet",
     "cart_subtotal": "Välisumma",
     "discounts": "Alennukset",

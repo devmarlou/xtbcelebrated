@@ -145,6 +145,7 @@
     "quantity": "Množství",
     "product_total": "Celkem kusů produktu",
     "cart_estimated_total": "Odhadovaný součet",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "seller_note": "Speciální pokyny",
     "cart_subtotal": "Mezisoučet",
     "discounts": "Slevy",

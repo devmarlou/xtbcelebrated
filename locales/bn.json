@@ -159,6 +159,7 @@
     "account_profile": "প্রোফাইল",
     "blog_details_separator": "|",
     "cart_estimated_total": "আনুমানিক মোট মূল্য",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "cart_title": "কার্ট",
     "cart_subtotal": "উপমোট",
     "cart_total": "কার্টের মোট মূল্য",

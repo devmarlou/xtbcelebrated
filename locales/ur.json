@@ -159,6 +159,7 @@
     "account_profile": "پروفائل",
     "blog_details_separator": "|",
     "cart_estimated_total": "تخمینی کل رقم",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "cart_title": "کارٹ",
     "cart_subtotal": "سب ٹوٹل",
     "cart_total": "کارٹ کا ٹوٹل",

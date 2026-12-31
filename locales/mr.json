@@ -159,6 +159,7 @@
     "account_profile": "प्रोफाईल",
     "blog_details_separator": "|",
     "cart_estimated_total": "अंदाजित एकूण",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "cart_title": "कार्ट",
     "cart_subtotal": "उप-एकूण",
     "cart_total": "कार्टची एकूण रक्कम",

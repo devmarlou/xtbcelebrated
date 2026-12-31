@@ -141,6 +141,7 @@
     "quantity": "Mennyiség",
     "product_total": "Termék végösszege",
     "cart_estimated_total": "Becsült végösszeg",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "seller_note": "Különleges utasítások",
     "cart_subtotal": "Részösszeg",
     "discounts": "Kedvezmények",

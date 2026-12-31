@@ -165,6 +165,7 @@
     "account_profile": "Профіль",
     "blog_details_separator": "|",
     "cart_estimated_total": "Орієнтовна загальна сума",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "cart_title": "Кошик",
     "cart_subtotal": "Проміжний підсумок",
     "cart_total": "Загальна сума кошика",

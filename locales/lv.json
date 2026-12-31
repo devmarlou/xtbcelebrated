@@ -162,6 +162,7 @@
     "account_profile": "Profils",
     "blog_details_separator": "|",
     "cart_estimated_total": "Aptuvenā summa",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "cart_title": "Grozs",
     "cart_subtotal": "Starpsumma",
     "cart_total": "Kopsumma grozā",

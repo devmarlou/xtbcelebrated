@@ -48,6 +48,18 @@
     ]
   },
   {
+    "name": "Voucher limit",
+    "settings": [
+      {
+        "type": "number",
+        "id": "voucher_limit",
+        "label": "Maximum cart total (XTB Coins)",
+        "info": "Carts above this total can't go to checkout. Set to the voucher value. Use 0 for no limit.",
+        "default": 200
+      }
+    ]
+  },
+  {
     "name": "No exchanges notice",
     "settings": [
       {

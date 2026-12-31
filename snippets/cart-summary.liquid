@@ -270,15 +270,36 @@
   if cart_variant_count > cart_product_count
     assign has_repeated_product = true
   endif
+
+  # An order can't cost more than one voucher (0 = no limit)
+  assign voucher_limit = settings.voucher_limit | times: 100
+  assign is_over_voucher_limit = false
+  if voucher_limit > 0 and cart.total_price > voucher_limit
+    assign is_over_voucher_limit = true
+  endif
+
+  assign is_checkout_blocked = false
+  if cart == empty or has_repeated_product or is_over_voucher_limit
+    assign is_checkout_blocked = true
+  endif
 -%}
 
 <div class="cart__ctas">
   {% if has_repeated_product %}
     <p
-      class="cart__one-variant-error"
+      class="cart__blocked-error"
       role="alert"
     >
       {{ 'products.product.one_variant_per_product_cart' | t }}
+    </p>
+  {% endif %}
+  {% if is_over_voucher_limit %}
+    {% assign voucher_limit_money = voucher_limit | money | strip_html %}
+    <p
+      class="cart__blocked-error"
+      role="alert"
+    >
+      {{ 'content.cart_over_voucher_limit' | t: limit: voucher_limit_money }}
     </p>
   {% endif %}
   <button
@@ -286,7 +307,7 @@
     id="checkout"
     class="cart__checkout-button button"
     name="checkout"
-    {% if cart == empty or has_repeated_product %}
+    {% if is_checkout_blocked %}
       disabled
     {% endif %}
     form="cart-form"
@@ -296,7 +317,7 @@
     </span>
   </button>
 
-  {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons and has_repeated_product == false %}
+  {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons and is_checkout_blocked == false %}
     <div
       class="
         additional-checkout-buttons
@@ -309,7 +330,7 @@
 </div>
 
 {% stylesheet %}
-  .cart__one-variant-error {
+  .cart__blocked-error {
     margin: 0;
     color: var(--color-error, currentcolor);
     font-size: var(--font-size--sm, 0.875rem);

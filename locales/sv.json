@@ -141,6 +141,7 @@
     "quantity": "Kvantitet",
     "product_total": "Produkter totalt",
     "cart_estimated_total": "Beräknad totalsumma",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "seller_note": "Särskilda anvisningar",
     "cart_subtotal": "Delsumma",
     "discounts": "Rabatter",

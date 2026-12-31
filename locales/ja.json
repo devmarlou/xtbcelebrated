@@ -141,6 +141,7 @@
     "quantity": "数量",
     "product_total": "商品合計",
     "cart_estimated_total": "見積もり合計",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "seller_note": "特記事項",
     "cart_subtotal": "小計",
     "discounts": "ディスカウント",

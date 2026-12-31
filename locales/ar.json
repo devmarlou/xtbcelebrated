@@ -171,6 +171,7 @@
     "account_profile": "الملف الشخصي",
     "blog_details_separator": "|",
     "cart_estimated_total": "الإجمالي التقديري",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "cart_title": "سلة التسوق",
     "cart_subtotal": "الإجمالي الفرعي",
     "cart_total": "إجمالي سلة التسوق",

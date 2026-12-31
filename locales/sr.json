@@ -162,6 +162,7 @@
     "account_profile": "Profil",
     "blog_details_separator": "|",
     "cart_estimated_total": "Procenjeni ukupan iznos",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "cart_title": "Korpa",
     "cart_subtotal": "Međuzbir",
     "cart_total": "Ukupan iznos korpe",

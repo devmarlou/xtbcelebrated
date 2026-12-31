@@ -159,6 +159,7 @@
     "account_profile": "პროფილი",
     "blog_details_separator": "|",
     "cart_estimated_total": "სავარაუდო ჯამი",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "cart_title": "კალათა",
     "cart_subtotal": "ქვეჯამი",
     "cart_total": "კალათის ჯამი",

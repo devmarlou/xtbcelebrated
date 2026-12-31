@@ -141,6 +141,7 @@
     "quantity": "数量",
     "product_total": "产品总计",
     "cart_estimated_total": "预计总额",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "seller_note": "特别说明",
     "cart_subtotal": "小计",
     "discounts": "折扣",

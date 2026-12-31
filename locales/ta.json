@@ -159,6 +159,7 @@
     "account_profile": "சுயவிவரம்",
     "blog_details_separator": "|",
     "cart_estimated_total": "மதிப்பிடப்பட்ட மொத்தம்",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "cart_title": "கார்ட்",
     "cart_subtotal": "துணை மொத்தம்",
     "cart_total": "கார்ட் மொத்தம்",

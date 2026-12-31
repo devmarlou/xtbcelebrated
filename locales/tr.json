@@ -141,6 +141,7 @@
     "quantity": "Adet",
     "product_total": "Ürün toplamı",
     "cart_estimated_total": "Tahmini toplam",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "seller_note": "Özel talimatlar",
     "cart_subtotal": "Alt toplam",
     "discounts": "İndirimler",

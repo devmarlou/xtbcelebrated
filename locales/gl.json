@@ -159,6 +159,7 @@
     "account_profile": "Perfil",
     "blog_details_separator": "|",
     "cart_estimated_total": "Total estimado",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "cart_title": "Carro",
     "cart_subtotal": "Subtotal",
     "cart_total": "Total do carro",

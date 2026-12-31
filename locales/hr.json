@@ -143,6 +143,7 @@
     "quantity": "Količina",
     "product_total": "Proizvod ukupno",
     "cart_estimated_total": "Procijenjen ukupni iznos",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "seller_note": "Posebne upute",
     "cart_subtotal": "Podzbroj",
     "discounts": "Popusti",

@@ -159,6 +159,7 @@
     "account_profile": "Profiil",
     "blog_details_separator": "|",
     "cart_estimated_total": "Hinnanguline kogusumma",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "cart_title": "Ostukorv",
     "cart_subtotal": "Vahesumma",
     "cart_total": "Ostukorvi kogusumma",

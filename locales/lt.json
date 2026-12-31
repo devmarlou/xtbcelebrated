@@ -145,6 +145,7 @@
     "quantity": "Kiekis",
     "product_total": "Iš viso gaminių",
     "cart_estimated_total": "Apskaičiuota bendra suma",
+    "cart_over_voucher_limit": "Your cart exceeds {{ limit }}. Please remove an item to continue.",
     "seller_note": "Specialios instrukcijos",
     "cart_subtotal": "Tarpinė suma",
     "discounts": "Nuolaidos",
