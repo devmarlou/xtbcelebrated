@@ -294,7 +294,7 @@
     </p>
   {% endif %}
   {% if is_over_voucher_limit %}
-    {% assign voucher_limit_money = voucher_limit | money | strip_html %}
+    {% assign voucher_limit_money = voucher_limit | money_without_trailing_zeros | strip_html %}
     <p
       class="cart__blocked-error"
       role="alert"
