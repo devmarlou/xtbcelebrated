@@ -6,6 +6,10 @@
   dir="{{ request.locale.direction | default: 'ltr' }}"
 >
   <head>
+    <meta
+      name="robots"
+      content="noindex, nofollow"
+    >
     {%- render 'stylesheets' -%}
     {{ 'template-giftcard.css' | asset_url | stylesheet_tag }}
 
